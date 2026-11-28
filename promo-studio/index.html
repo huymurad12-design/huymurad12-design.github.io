@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROMO REEL STUDIO v2 — Pro Motion &amp; Sound Engine</title>
+  <title>PROMO REEL STUDIO v3 — Real Website UI Auto-Scroll Exporter</title>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #060608; --surface: #101115; --ink: #f2f2ee; --muted: #8a8f98;
+      --bg: #050507; --surface: #101116; --ink: #f2f2ee; --muted: #8a8f98;
       --line: rgba(242, 242, 238, 0.12); --signal: #ff3b1f; --ok: #34d399;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,16 +31,11 @@
     @media (max-width: 840px) { .studio { grid-template-columns: 1fr; } }
 
     .phone-frame {
-      width: 100%;
-      max-width: 350px;
-      margin: 0 auto;
-      aspect-ratio: 9 / 16;
-      background: #000;
-      border-radius: 26px;
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+      width: 100%; max-width: 350px; margin: 0 auto;
+      aspect-ratio: 9 / 16; background: #000;
+      border-radius: 26px; border: 2px solid rgba(255, 255, 255, 0.18);
+      overflow: hidden; position: relative;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
     }
     canvas#reel { width: 100%; height: 100%; display: block; }
     .rec-badge {
@@ -54,24 +49,20 @@
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
 
     .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 26px;
-      display: grid;
-      gap: 18px;
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 26px; display: grid; gap: 18px;
     }
     .kicker {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10.5px; color: var(--signal);
-      letter-spacing: 0.16em; text-transform: uppercase;
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+      color: var(--signal); letter-spacing: 0.16em; text-transform: uppercase;
     }
     h1 { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
     p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
 
     .sec-label {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10.5px; color: var(--muted);
-      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; display: block;
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+      color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 8px; display: block;
     }
     .presets { display: grid; gap: 8px; }
     .preset {
@@ -112,50 +103,49 @@
     .prog-wrap { height: 4px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
     .prog-bar { height: 100%; width: 0%; background: var(--signal); }
     .status { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ok); min-height: 18px; }
+    .tip-box {
+      padding: 12px 14px; border: 1px solid var(--line); background: #0a0b0e;
+      font-size: 12.5px; color: var(--muted); line-height: 1.55;
+    }
+    .tip-box b { color: var(--ink); }
   </style>
 </head>
 <body>
   <div class="studio">
     <div class="phone-frame">
       <canvas id="reel" width="720" height="1280"></canvas>
-      <div class="rec-badge" id="recBadge">● REC 9:16 PRO</div>
+      <div class="rec-badge" id="recBadge">● REC UI REEL</div>
     </div>
 
     <div class="panel">
       <div>
-        <div class="kicker">PROMO REEL STUDIO v2.0 · VELOCITY + 3-LAYER SFX</div>
-        <h1>Engine Dựng Video 9:16 Chuẩn Retention</h1>
+        <div class="kicker">PROMO REEL STUDIO v3.0 · REAL WEBSITE UI MOCKUP</div>
+        <h1>Video Quay Web Thật Tự Cuộn Trong iPhone</h1>
         <p style="margin-top:6px;">
-          Nâng cấp chuyển cảnh <b>Whip-Pan + Zoom Punch + Micro-Shake</b>, chữ động nhảy từng từ (Kinetic Word-by-Word), hiệu ứng âm thanh <b>Whoosh + Sub-Drop + UI Click</b> và hỗ trợ ghép <b>nhạc MP3 trend TikTok</b> của riêng bạn.
+          Không còn là ảnh tĩnh! Video render <b>giao diện thật chụp từ web của bạn</b> đang tự động cuộn mượt bên trong khung <b>iPhone &amp; MacBook</b> + hiệu ứng chuyển cảnh Whip-Pan &amp; SFX Pro.
         </p>
       </div>
 
       <div>
-        <span class="sec-label">1. Chọn kịch bản dựng</span>
+        <span class="sec-label">1. Chọn kịch bản quay UI</span>
         <div class="presets" id="presets">
           <button class="preset active" data-id="showcase" type="button">
-            <strong>01 · Showcase 6 Dự Án Web (14.4s · Nhịp nhanh 2.4s/cảnh)</strong>
-            <small>Whip-pan chuyển cảnh + Highlight giá 99K / 249K + CTA link</small>
+            <strong>01 · Showcase Giao Diện Thật (15s · 5 cảnh cuộn web)</strong>
+            <small>Trang chủ WebGL → Thiệp cưới → Menu Nail QR → Bio 3D → Web Cafe</small>
           </button>
           <button class="preset" data-id="wedding" type="button">
-            <strong>02 · Thiệp Cưới Online Gen Z (12s · Cinematic)</strong>
-            <small>Đánh thẳng trend cưới 2026 · RSVP + VietQR · 249K</small>
-          </button>
-          <button class="preset" data-id="editor" type="button">
-            <strong>03 · Dịch Vụ Edit Video + Web Combo (12s · Punchy)</strong>
-            <small>Nhận Edit Reels 79K &amp; Dựng Web từ 99K · Không cọc</small>
+            <strong>02 · Chuyên Thiệp Cưới Online + Menu QR (12s · Đánh 9x)</strong>
+            <small>Cuộn kỹ Thiệp cưới VietQR &amp; SORA Nail Booking trong khung iPhone</small>
           </button>
         </div>
       </div>
 
       <div>
-        <span class="sec-label">2. Chọn âm thanh (Khuyên dùng "Chỉ SFX" rồi ghép nhạc Trend ngay trên TikTok!)</span>
+        <span class="sec-label">2. Âm thanh (Khuyên dùng Chỉ SFX → ghép Vpop Trend trên TikTok)</span>
         <div class="music-row" id="musicRow">
-          <button class="m-btn active" data-vibe="sfxonly" type="button">Chỉ SFX Pro (Ghép nhạc TikTok) ★</button>
-          <button class="m-btn" data-vibe="house" type="button">Deep House</button>
-          <button class="m-btn" data-vibe="wedding" type="button">Soft Piano</button>
+          <button class="m-btn active" data-vibe="sfxonly" type="button">Chỉ SFX Pro (Ghép Vpop TikTok) ★</button>
           <label class="mp3-label">
-            + Nạp MP3 Trend từ máy
+            + Nạp MP3 Vpop từ máy
             <input type="file" id="mp3Input" accept="audio/*" style="display:none;" />
           </label>
         </div>
@@ -164,12 +154,16 @@
       <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
 
       <div class="actions">
-        <button class="btn btn-primary" id="playBtn" type="button">▶ Xem thử Pro</button>
+        <button class="btn btn-primary" id="playBtn" type="button">▶ Xem thử UI Reel</button>
         <button class="btn btn-rec" id="exportBtn" type="button">⬇ Xuất Video 9:16</button>
         <a class="btn" href="../index.html">← Trang chủ</a>
       </div>
 
-      <div class="status" id="status">Sẵn sàng — Bấm "Xem thử Pro" để nghe SFX Whoosh + Beat + Chữ động từng từ.</div>
+      <div class="status" id="status">Đang tải ảnh chụp giao diện thật...</div>
+
+      <div class="tip-box">
+        <b>Mẹo ghép nhạc Vpop hot khi đăng TikTok:</b> Xuất file ở chế độ <b>Chỉ SFX Pro</b> → lên TikTok bấm <b>Thêm âm thanh</b> chọn <i>SOOBIN (Dancing In The Dark)</i>, <i>Sơn Tùng (Đừng Làm Trái Tim Anh Đau - Speed Up)</i> hoặc <i>HIEUTHUHAI / Quang Hùng MasterD</i>. Để âm thanh gốc 75%, nhạc TikTok 100%!
+      </div>
     </div>
   </div>
 
@@ -185,50 +179,48 @@
       const playBtn = document.getElementById('playBtn');
       const exportBtn = document.getElementById('exportBtn');
 
-      const imgPaths = {
-        wedding: '../demos/assets/wedding.jpg',
-        nail: '../demos/assets/nail-spa.jpg',
-        setup: '../demos/assets/creator-setup.jpg',
-        dalat: '../demos/assets/gift-dalat.jpg',
-        dev: '../demos/assets/dev-workspace.jpg',
-        coffee: '../demos/assets/coffee-pour.jpg'
+      /* Load REAL captured website screenshots */
+      const shotFiles = {
+        hero: 'shots/hero-desk.png',
+        wedding: 'shots/wedding-mob.png',
+        nail: 'shots/nail-mob.png',
+        bio: 'shots/bio-mob.png',
+        coffee: 'shots/coffee-mob.png'
       };
-      const imgs = {};
-      Object.entries(imgPaths).forEach(([k, src]) => {
+      const shots = {};
+      let loadedCount = 0;
+      const totalImgs = Object.keys(shotFiles).length;
+      Object.entries(shotFiles).forEach(([k, src]) => {
         const im = new Image();
         im.crossOrigin = 'anonymous';
+        im.onload = () => {
+          loadedCount++;
+          if (loadedCount === totalImgs) {
+            statusEl.textContent = '✓ Đã tải xong 5 bản chụp giao diện thật — Bấm "Xem thử UI Reel"!';
+            drawFrame(0.6);
+          }
+        };
         im.src = src;
-        imgs[k] = im;
+        shots[k] = im;
       });
 
-      /* Fast high-retention pacing (2.4s per scene) + highlight tokens marked with *WORD* */
       const SCRIPTS = {
         showcase: [
-          { dur: 2.4, img: 'dev',     tag: '01 / VIBECODE STUDIO', words: ['SINH', 'VIÊN', 'IT', 'CODE', 'WEB', '*99K*'], sub: 'Xem 6 dự án chạy thật chuẩn 60FPS ↓', accent: '#ff3b1f', trans: 'zoom' },
-          { dur: 2.4, img: 'wedding', tag: 'HOT TREND 2026',       words: ['THIỆP', 'CƯỚI', 'ONLINE', '*VIETQR*'], sub: 'Đếm ngược · Bản đồ · Chỉ 249K trọn gói', accent: '#d4a36a', trans: 'whipR' },
-          { dur: 2.4, img: 'nail',    tag: 'TIỆM NAIL / SPA',      words: ['MENU', 'QR', '*ĐẶT', 'LỊCH*', 'NHANH'], sub: 'Khách tự cộng tiền ngay trên điện thoại', accent: '#e08a7e', trans: 'whipL' },
-          { dur: 2.4, img: 'setup',   tag: 'CREATOR BIO',          words: ['BIO', 'LINK', '*3D', 'HOLO*'], sub: 'Nghiêng 3D + Nhạc nền Web Audio · 99K', accent: '#38bdf8', trans: 'zoom' },
-          { dur: 2.4, img: 'coffee',  tag: 'E-COMMERCE',           words: ['WEB', 'BÁN', 'HÀNG', '*GIỎ', 'HÀNG*'], sub: 'Giao diện Kinfolk · Tải dưới 1 giây', accent: '#e07a47', trans: 'whipR' },
-          { dur: 2.4, img: 'dalat',   tag: 'ZERO RISK',            words: ['XEM', 'DEMO', '*ƯNG', 'MỚI', 'TRẢ*'], sub: 'huymurad12-design.github.io · Zalo 0394 401 247', accent: '#34d399', trans: 'zoom' }
+          { dur: 3.0, shot: 'hero',    device: 'desktop', tag: '01 / PORTFOLIO THẬT',  words: ['SINH', 'VIÊN', 'IT', 'CODE', 'WEB', '*99K*'],  sub: 'Giao diện WebGL 3D · 60FPS chuẩn kỹ thuật', accent: '#ff3b1f', dir: 1 },
+          { dur: 3.0, shot: 'wedding', device: 'phone',   tag: '02 / HOT TREND 2026',  words: ['THIỆP', 'CƯỚI', 'ONLINE', '*VIETQR*'],         sub: 'Đếm ngược · Tên khách riêng · 249K trọn gói', accent: '#d4a36a', dir: -1 },
+          { dur: 3.0, shot: 'nail',    device: 'phone',   tag: '03 / TIỆM NAIL & SPA', words: ['MENU', 'QR', '*TỰ', 'CỘNG', 'TIỀN*'],          sub: 'Khách chọn dịch vụ & giữ lịch trên điện thoại', accent: '#e08a7e', dir: 1 },
+          { dur: 3.0, shot: 'bio',     device: 'phone',   tag: '04 / CREATOR TIKTOK',  words: ['BIO', 'LINK', '*3D', 'HOLO*'],                 sub: 'Thẻ 3D nghiêng theo tay + Nhạc Lo-Fi · 99K', accent: '#38bdf8', dir: -1 },
+          { dur: 3.0, shot: 'coffee',  device: 'phone',   tag: '05 / KHÔNG CẦN CỌC',   words: ['XEM', 'DEMO', '*ƯNG', 'MỚI', 'TRẢ*'],          sub: 'huymurad12-design.github.io · Zalo 0394 401 247', accent: '#34d399', dir: 1 }
         ],
         wedding: [
-          { dur: 2.4, img: 'wedding', tag: 'THIỆP CƯỚI GEN Z',     words: ['ĐỪNG', 'CHỈ', 'GỬI', '*ẢNH', 'TĨNH*'], sub: 'Nâng cấp thành Website cưới riêng siêu sang', accent: '#d4a36a', trans: 'zoom' },
-          { dur: 2.4, img: 'dalat',   tag: 'CÁ NHÂN HÓA',          words: ['HIỆN', 'TÊN', '*TỪNG', 'KHÁCH*'], sub: 'Gắn tên riêng trực tiếp qua đường link Zalo', accent: '#e8a87c', trans: 'whipR' },
-          { dur: 2.4, img: 'wedding', tag: 'ALL-IN-ONE',           words: ['RSVP', 'LƯU', 'CHÚC', '*VIETQR*'], sub: 'Xác nhận dự tiệc + Bản đồ Google Maps', accent: '#ff3b1f', trans: 'whipL' },
-          { dur: 2.4, img: 'nail',    tag: 'GIAO 24–48H',          words: ['TRỌN', 'GÓI', 'CHỈ', '*249K*'], sub: 'Hosting 0đ trọn đời · Sửa tới khi ưng', accent: '#34d399', trans: 'zoom' },
-          { dur: 2.4, img: 'wedding', tag: 'BẤM TEST THẬT',        words: ['LINK', 'DEMO', '*TRÊN', 'BIO*'], sub: 'huymurad12-design.github.io · Zalo 0394 401 247', accent: '#d4a36a', trans: 'whipR' }
-        ],
-        editor: [
-          { dur: 2.4, img: 'setup',   tag: 'SHORT-FORM EDIT',      words: ['EDIT', 'TIKTOK', 'CHỈ', '*79K*'], sub: 'Cắt nhịp mượt · Sub động · Chuẩn xu hướng', accent: '#ff3b1f', trans: 'zoom' },
-          { dur: 2.4, img: 'dev',     tag: 'COMBO ĐỘC QUYỀN',      words: ['DỰNG', 'WEB', '+', '*REELS*'], sub: 'Có sẵn web xịn + clip đăng kênh ngay', accent: '#38bdf8', trans: 'whipR' },
-          { dur: 2.4, img: 'coffee',  tag: 'SOUND DESIGN',         words: ['NHẠC', 'TREND', '+', '*SFX', 'PRO*'], sub: 'Whoosh · Sub-Drop · Giữ chân người xem', accent: '#e07a47', trans: 'whipL' },
-          { dur: 2.4, img: 'dalat',   tag: 'UY TÍN SỐ 1',          words: ['XEM', 'TRƯỚC', '*KHÔNG', 'CỌC*'], sub: 'Giao nhanh 12–24h · Gói dưới 200K', accent: '#34d399', trans: 'zoom' },
-          { dur: 2.4, img: 'setup',   tag: 'TRẦN GIA HUY',         words: ['NHẮN', 'ZALO', '*0394', '401', '247*'], sub: 'Xem đủ mẫu tại huymurad12-design.github.io', accent: '#ff3b1f', trans: 'whipR' }
+          { dur: 3.0, shot: 'wedding', device: 'phone',   tag: 'THIỆP CƯỚI GEN Z',     words: ['ĐỪNG', 'GỬI', 'MỖI', '*ẢNH', 'TĨNH*'],         sub: 'Website cưới riêng · Hiện tên từng khách mời', accent: '#d4a36a', dir: 1 },
+          { dur: 3.0, shot: 'wedding', device: 'phone',   tag: 'ALL-IN-ONE · 249K',    words: ['RSVP', 'LƯU', 'CHÚC', '*VIETQR*'],             sub: 'Tích hợp bản đồ Google Maps · Hosting 0đ', accent: '#ff3b1f', dir: -1, scrollStart: 0.45 },
+          { dur: 3.0, shot: 'nail',    device: 'phone',   tag: 'MENU QR CHO SHOP',     words: ['ĐẶT', 'LỊCH', '*1', 'CHẠM*'],                  sub: 'Hợp tiệm Nail, Spa, Cafe · Giao nhanh 24–48h', accent: '#e08a7e', dir: 1 },
+          { dur: 3.0, shot: 'hero',    device: 'desktop', tag: 'TEST NGAY TRÊN BIO',   words: ['XEM', 'DEMO', '*MIỄN', 'PHÍ*'],                sub: 'huymurad12-design.github.io · Zalo 0394 401 247', accent: '#34d399', dir: -1 }
         ]
       };
 
       let curId = 'showcase';
-      let curVibe = 'sfxonly';
       let customAudioBuffer = null;
 
       document.querySelectorAll('#presets .preset').forEach(b => {
@@ -236,16 +228,7 @@
           document.querySelectorAll('#presets .preset').forEach(x => x.classList.remove('active'));
           b.classList.add('active');
           curId = b.dataset.id;
-          drawFrame(0.8);
-        };
-      });
-      document.querySelectorAll('#musicRow .m-btn').forEach(b => {
-        b.onclick = () => {
-          document.querySelectorAll('#musicRow .m-btn').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          curVibe = b.dataset.vibe;
-          customAudioBuffer = null;
-          statusEl.textContent = `Đã chọn vibe nhạc: ${b.textContent} (kèm SFX Whoosh & Sub-Drop).`;
+          drawFrame(0.6);
         };
       });
       document.getElementById('mp3Input').onchange = async e => {
@@ -255,92 +238,186 @@
         const tmpAc = new (window.AudioContext || window.webkitAudioContext)();
         customAudioBuffer = await tmpAc.decodeAudioData(arr);
         tmpAc.close();
-        document.querySelectorAll('#musicRow .m-btn').forEach(x => x.classList.remove('active'));
-        statusEl.textContent = `✓ Đã nạp nhạc riêng: ${f.name} (sẽ tự ghép kèm SFX chuyển cảnh).`;
+        statusEl.textContent = `✓ Đã nạp nhạc Vpop: ${f.name} (tự trộn với SFX Whoosh/Click).`;
       };
 
-      /* Draw image with Speed-Ramp Velocity Zoom + Whip-Pan + Micro-Shake */
-      function drawMotionImg(img, p, sc, localT) {
-        if (!img || !img.complete || !img.naturalWidth) {
-          ctx.fillStyle = '#0a0b0e'; ctx.fillRect(0, 0, W, H); return;
-        }
-        // Speed ramp curve: fast punch in (0..0.22s), slow cinematic glide, fast ramp out (last 0.2s)
-        const punchIn = Math.max(0, 1 - localT / 0.22);
-        const rampOut = Math.max(0, (p - 0.88) / 0.12);
-        const scale = 1.08 + p * 0.08 + punchIn * punchIn * 0.28 + rampOut * rampOut * 0.25;
+      function roundRectPath(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
 
-        // Whip-pan offset + impact shake
-        let tx = 0, ty = 0;
-        if (sc.trans === 'whipR') tx = punchIn * punchIn * 220;
-        if (sc.trans === 'whipL') tx = -punchIn * punchIn * 220;
-        if (localT < 0.16) {
-          const sh = (1 - localT / 0.16) * 9;
-          tx += Math.sin(localT * 110) * sh;
-          ty += Math.cos(localT * 130) * sh;
-        }
+      /* Draw Realistic Floating iPhone with Live Auto-Scrolling Website */
+      function drawPhoneMockup(img, p, sc, localT) {
+        const punch = Math.max(0, 1 - localT / 0.24);
+        const slideX = punch * punch * 260 * sc.dir;
+        const scale = 1 + punch * punch * 0.12;
+        const rot = Math.sin(p * Math.PI) * 0.025 * sc.dir;
 
-        const ar = img.naturalWidth / img.naturalHeight;
-        const car = W / H;
-        let dw, dh;
-        if (ar > car) { dh = H * scale; dw = dh * ar; }
-        else { dw = W * scale; dh = dw / ar; }
-        const ox = (W - dw) / 2 + tx;
-        const oy = (H - dh) / 2 + ty;
+        const pw = 410, ph = 790;
+        const px = (W - pw) / 2, py = 365;
 
         ctx.save();
-        // Simulated directional motion blur during whip-pan
-        if (punchIn > 0.15) {
-          ctx.filter = `blur(${(punchIn * 6).toFixed(1)}px)`;
+        ctx.translate(W / 2 + slideX, py + ph / 2);
+        ctx.rotate(rot);
+        ctx.scale(scale, scale);
+        ctx.translate(-W / 2, -(py + ph / 2));
+
+        // Soft studio glow behind phone
+        const glow = ctx.createRadialGradient(W / 2, py + ph / 2, 40, W / 2, py + ph / 2, 340);
+        glow.addColorStop(0, sc.accent + '44');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(px - 120, py - 80, pw + 240, ph + 160);
+
+        // Titanium Bezel Outer Shell
+        ctx.shadowColor = 'rgba(0,0,0,0.85)';
+        ctx.shadowBlur = 45;
+        ctx.shadowOffsetY = 24;
+        roundRectPath(px, py, pw, ph, 52);
+        ctx.fillStyle = '#181a1f';
+        ctx.fill();
+        ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+        // Metallic rim border
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(255,255,255,0.24)';
+        ctx.stroke();
+
+        // Inner Screen Clip + Smooth Auto-Scroll
+        const pad = 14;
+        const sx = px + pad, sy = py + pad, sw = pw - pad * 2, sh = ph - pad * 2;
+        ctx.save();
+        roundRectPath(sx, sy, sw, sh, 40);
+        ctx.clip();
+        ctx.fillStyle = '#0a0b0e';
+        ctx.fillRect(sx, sy, sw, sh);
+
+        if (img && img.complete && img.naturalWidth) {
+          const drawW = sw;
+          const drawH = (img.naturalHeight / img.naturalWidth) * drawW;
+          const maxScroll = Math.max(0, drawH - sh);
+          // Smooth ease-in-out scroll down the real mobile website!
+          const startRatio = sc.scrollStart || 0;
+          const easeP = p < 0.15 ? 0 : Math.min(1, (p - 0.15) / 0.78);
+          const smooth = easeP * easeP * (3 - 2 * easeP);
+          const scrollY = (startRatio + (1 - startRatio) * smooth) * maxScroll;
+          ctx.drawImage(img, sx, sy - scrollY, drawW, drawH);
         }
-        ctx.drawImage(img, ox, oy, dw, dh);
+
+        // Dynamic Island Pill
+        roundRectPath(W / 2 - 52, sy + 12, 104, 26, 13);
+        ctx.fillStyle = '#050507';
+        ctx.fill();
+
+        // Home Indicator Bar
+        roundRectPath(W / 2 - 56, sy + sh - 14, 112, 5, 3);
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.fill();
+        ctx.restore();
+
         ctx.restore();
       }
 
-      /* Kinetic Word-by-Word Typography Renderer */
-      function drawKineticWords(words, localT, accent) {
-        ctx.font = '800 52px "Be Vietnam Pro", sans-serif';
-        const maxW = W - 88;
-        const spaceW = 16;
-        // Layout into lines
+      /* Draw Sleek Desktop Browser Window Mockup with Cinematic Pan */
+      function drawDesktopMockup(img, p, sc, localT) {
+        const punch = Math.max(0, 1 - localT / 0.24);
+        const scale = 1 + punch * punch * 0.16;
+        const mw = 656, mh = 460;
+        const mx = (W - mw) / 2, my = 460;
+
+        ctx.save();
+        ctx.translate(W / 2, my + mh / 2);
+        ctx.scale(scale, scale);
+        ctx.translate(-W / 2, -(my + mh / 2));
+
+        // Ambient glow
+        const glow = ctx.createRadialGradient(W / 2, my + mh / 2, 40, W / 2, my + mh / 2, 380);
+        glow.addColorStop(0, sc.accent + '48');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, my - 120, W, mh + 240);
+
+        // Browser Frame
+        ctx.shadowColor = 'rgba(0,0,0,0.85)';
+        ctx.shadowBlur = 45;
+        roundRectPath(mx, my, mw, mh, 18);
+        ctx.fillStyle = '#121318';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.stroke();
+
+        // Browser Top Bar
+        ctx.fillStyle = '#1a1c22';
+        roundRectPath(mx, my, mw, 36, 18);
+        ctx.fill();
+        ctx.fillRect(mx, my + 18, mw, 18);
+        ['#ff5f56', '#ffbd2e', '#27c93f'].forEach((col, i) => {
+          ctx.beginPath(); ctx.arc(mx + 22 + i * 18, my + 18, 5, 0, Math.PI * 2);
+          ctx.fillStyle = col; ctx.fill();
+        });
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.font = '500 13px "JetBrains Mono", monospace';
+        ctx.fillText('huymurad12-design.github.io', mx + 215, my + 22);
+
+        // Website Content with Slow Zoom-Pan
+        ctx.save();
+        roundRectPath(mx + 1, my + 36, mw - 2, mh - 37, 0);
+        ctx.clip();
+        if (img && img.complete && img.naturalWidth) {
+          const z = 1.0 + p * 0.14;
+          const dw = mw * z;
+          const dh = (img.naturalHeight / img.naturalWidth) * dw;
+          const ox = mx - (dw - mw) * (0.2 + p * 0.6);
+          const oy = my + 36;
+          ctx.drawImage(img, ox, oy, dw, dh);
+        }
+        ctx.restore();
+        ctx.restore();
+      }
+
+      /* Kinetic Word-by-Word Pop Header (Positioned cleanly ABOVE device!) */
+      function drawHeaderWords(words, localT, accent) {
+        ctx.font = '800 48px "Be Vietnam Pro", sans-serif';
+        const maxW = W - 80, spaceW = 14;
         const lines = [];
-        let curLine = [], curW = 0;
+        let cur = [], cw = 0;
         words.forEach((raw, idx) => {
           const isHi = raw.startsWith('*') || raw.endsWith('*');
           const clean = raw.replace(/\*/g, '');
-          const w = ctx.measureText(clean).width + (isHi ? 22 : 0);
-          if (curW + w > maxW && curLine.length) {
-            lines.push(curLine); curLine = []; curW = 0;
-          }
-          curLine.push({ clean, isHi, w, idx });
-          curW += w + spaceW;
+          const w = ctx.measureText(clean).width + (isHi ? 20 : 0);
+          if (cw + w > maxW && cur.length) { lines.push(cur); cur = []; cw = 0; }
+          cur.push({ clean, isHi, w, idx });
+          cw += w + spaceW;
         });
-        if (curLine.length) lines.push(curLine);
+        if (cur.length) lines.push(cur);
 
-        const startY = 895;
-        lines.forEach((line, lIdx) => {
-          let x = 44;
-          const y = startY + lIdx * 68;
-          line.forEach(tok => {
-            const delay = 0.08 + tok.idx * 0.13;
-            const wt = Math.max(0, Math.min(1, (localT - delay) / 0.18));
+        lines.forEach((ln, li) => {
+          const totalW = ln.reduce((a, t) => a + t.w, 0) + (ln.length - 1) * spaceW;
+          let x = (W - totalW) / 2;
+          const y = 215 + li * 62;
+          ln.forEach(tok => {
+            const wt = Math.max(0, Math.min(1, (localT - (0.06 + tok.idx * 0.11)) / 0.16));
             if (wt <= 0) { x += tok.w + spaceW; return; }
-            // Spring overshoot pop
-            const spring = wt < 0.7 ? (wt / 0.7) * 1.12 : 1.12 - ((wt - 0.7) / 0.3) * 0.12;
+            const sp = wt < 0.7 ? (wt / 0.7) * 1.12 : 1.12 - ((wt - 0.7) / 0.3) * 0.12;
             ctx.save();
-            ctx.globalAlpha = Math.min(1, wt * 1.4);
-            ctx.translate(x + tok.w / 2, y - 16);
-            ctx.scale(spring, spring);
-            ctx.translate(-(x + tok.w / 2), -(y - 16));
-
+            ctx.globalAlpha = Math.min(1, wt * 1.5);
+            ctx.translate(x + tok.w / 2, y - 14);
+            ctx.scale(sp, sp);
+            ctx.translate(-(x + tok.w / 2), -(y - 14));
             if (tok.isHi) {
               ctx.fillStyle = accent;
-              ctx.fillRect(x - 4, y - 48, tok.w + 4, 58);
-              ctx.fillStyle = '#060608';
-              ctx.fillText(tok.clean, x + 7, y);
+              ctx.fillRect(x - 4, y - 44, tok.w + 4, 54);
+              ctx.fillStyle = '#050507';
+              ctx.fillText(tok.clean, x + 6, y);
             } else {
               ctx.fillStyle = '#ffffff';
-              ctx.shadowColor = 'rgba(0,0,0,0.75)';
-              ctx.shadowBlur = 16;
               ctx.fillText(tok.clean, x, y);
             }
             ctx.restore();
@@ -360,199 +437,98 @@
         const sc = scenes[sIdx];
         const p = Math.min(1, localT / sc.dur);
 
-        ctx.clearRect(0, 0, W, H);
-        drawMotionImg(imgs[sc.img], p, sc, localT);
-
-        // Cinema vignette + dark gradient
-        const grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0, 'rgba(6,6,8,0.62)');
-        grad.addColorStop(0.42, 'rgba(6,6,8,0.18)');
-        grad.addColorStop(0.72, 'rgba(6,6,8,0.82)');
-        grad.addColorStop(1, 'rgba(6,6,8,0.97)');
-        ctx.fillStyle = grad;
+        // 1. Obsidian Architectural Background + Subtle Grid
+        ctx.fillStyle = '#060608';
         ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 60) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+        for (let gy = 0; gy < H; gy += 60) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 
-        // Subtle cinema bars top/bottom
-        ctx.fillStyle = '#050507';
-        ctx.fillRect(0, 0, W, 38);
-        ctx.fillRect(0, H - 38, W, 38);
+        // 2. Top Progress Segments + Tag
+        const segW = (W - 80 - (scenes.length - 1) * 8) / scenes.length;
+        for (let i = 0; i < scenes.length; i++) {
+          const sx = 40 + i * (segW + 8);
+          ctx.fillStyle = 'rgba(255,255,255,0.16)';
+          ctx.fillRect(sx, 54, segW, 3);
+          if (i < sIdx) { ctx.fillStyle = '#fff'; ctx.fillRect(sx, 54, segW, 3); }
+          else if (i === sIdx) { ctx.fillStyle = sc.accent; ctx.fillRect(sx, 54, segW * p, 3); }
+        }
+        ctx.font = '600 18px "JetBrains Mono", monospace';
+        ctx.fillStyle = sc.accent;
+        const tw = ctx.measureText(sc.tag).width;
+        ctx.fillText(sc.tag, (W - tw) / 2, 132);
 
-        // Flash hit on cut
-        if (localT < 0.12) {
-          ctx.fillStyle = `rgba(255,255,255,${(1 - localT / 0.12) * 0.28})`;
+        // 3. Kinetic Words Top
+        drawHeaderWords(sc.words, localT, sc.accent);
+
+        // 4. Real Live-Scrolling Website Inside iPhone / Desktop Mockup
+        if (sc.device === 'desktop') drawDesktopMockup(shots[sc.shot], p, sc, localT);
+        else drawPhoneMockup(shots[sc.shot], p, sc, localT);
+
+        // 5. Cut flash
+        if (localT < 0.1) {
+          ctx.fillStyle = `rgba(255,255,255,${(1 - localT / 0.1) * 0.2})`;
           ctx.fillRect(0, 0, W, H);
         }
 
-        // Top HUD + Segmented Progress
-        ctx.fillStyle = 'rgba(242,242,238,0.82)';
-        ctx.font = '600 17px "JetBrains Mono", monospace';
-        ctx.fillText('TRẦN GIA HUY // STUDIO', 44, 82);
-        ctx.fillStyle = sc.accent;
-        ctx.fillText(`0${sIdx + 1}/0${scenes.length}`, W - 108, 82);
+        // 6. Bottom Sub-caption + Handle
+        ctx.font = '500 22px "Be Vietnam Pro", sans-serif';
+        ctx.fillStyle = 'rgba(242,242,238,0.88)';
+        const subW = ctx.measureText(sc.sub).width;
+        ctx.fillText(sc.sub, (W - subW) / 2, H - 76);
 
-        const segW = (W - 88 - (scenes.length - 1) * 8) / scenes.length;
-        for (let i = 0; i < scenes.length; i++) {
-          const sx = 44 + i * (segW + 8);
-          ctx.fillStyle = 'rgba(255,255,255,0.22)';
-          ctx.fillRect(sx, 100, segW, 3);
-          if (i < sIdx) { ctx.fillStyle = '#fff'; ctx.fillRect(sx, 100, segW, 3); }
-          else if (i === sIdx) { ctx.fillStyle = sc.accent; ctx.fillRect(sx, 100, segW * p, 3); }
-        }
-
-        // Tag bar
-        ctx.fillStyle = sc.accent;
-        ctx.fillRect(44, 795, 8, 22);
-        ctx.fillStyle = '#f2f2ee';
-        ctx.font = '600 19px "JetBrains Mono", monospace';
-        ctx.fillText(sc.tag, 64, 813);
-
-        // Kinetic Word-by-Word Title
-        drawKineticWords(sc.words, localT, sc.accent);
-
-        // Sub caption
-        const subAlpha = Math.max(0, Math.min(1, (localT - 0.35) / 0.3));
-        ctx.save();
-        ctx.globalAlpha = subAlpha;
-        ctx.font = '500 23px "Be Vietnam Pro", sans-serif';
-        ctx.fillStyle = 'rgba(240,240,236,0.86)';
-        ctx.fillText(sc.sub, 44, 1095);
-        ctx.restore();
-
-        // Bottom handle
-        ctx.fillStyle = 'rgba(240,240,236,0.5)';
-        ctx.font = '500 17px "JetBrains Mono", monospace';
-        ctx.fillText('huymurad12-design.github.io', 44, H - 58);
+        ctx.font = '500 16px "JetBrains Mono", monospace';
+        ctx.fillStyle = 'rgba(242,242,238,0.45)';
+        const hTxt = 'TRẦN GIA HUY STUDIO · huymurad12-design.github.io';
+        ctx.fillText(hTxt, (W - ctx.measureText(hTxt).width) / 2, H - 38);
 
         progBar.style.width = Math.min(100, (elapsed / total) * 100) + '%';
         return elapsed < total;
       }
 
-      /* 3-LAYER PRO SOUND ENGINE (Beat / Custom MP3 + Whoosh + Sub-Drop + UI Click) */
-      function buildSoundEngine(ac, scenes, dest) {
+      /* Pro Foley SFX Engine (Whoosh + Sub-Drop + UI Click + Optional Custom Vpop MP3) */
+      function buildAudio(ac, scenes, dest) {
         const total = scenes.reduce((a, s) => a + s.dur, 0);
         const now = ac.currentTime;
-
-        // Noise buffer for Whoosh SFX
-        const nBuf = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate);
+        const nBuf = ac.createBuffer(1, ac.sampleRate * 0.35, ac.sampleRate);
         const nd = nBuf.getChannelData(0);
         for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
 
-        function playWhoosh(t) {
-          const src = ac.createBufferSource(); src.buffer = nBuf;
-          const flt = ac.createBiquadFilter(); flt.type = 'bandpass'; flt.Q.value = 2.2;
-          flt.frequency.setValueAtTime(240, t);
-          flt.frequency.exponentialRampToValueAtTime(2600, t + 0.14);
-          flt.frequency.exponentialRampToValueAtTime(320, t + 0.28);
+        function whoosh(t) {
+          const s = ac.createBufferSource(); s.buffer = nBuf;
+          const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 2.0;
+          f.frequency.setValueAtTime(220, t); f.frequency.exponentialRampToValueAtTime(2200, t + 0.14);
+          f.frequency.exponentialRampToValueAtTime(280, t + 0.28);
           const g = ac.createGain();
-          g.gain.setValueAtTime(0.001, t);
-          g.gain.linearRampToValueAtTime(0.22, t + 0.12);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.29);
-          src.connect(flt); flt.connect(g); g.connect(dest);
-          src.start(t); src.stop(t + 0.3);
+          g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.24, t + 0.12); g.gain.exponentialRampToValueAtTime(0.001, t + 0.29);
+          s.connect(f); f.connect(g); g.connect(dest); s.start(t); s.stop(t + 0.3);
         }
-
-        function playSubDrop(t) {
+        function subDrop(t) {
           const o = ac.createOscillator(), g = ac.createGain();
-          o.frequency.setValueAtTime(110, t);
-          o.frequency.exponentialRampToValueAtTime(32, t + 0.32);
-          g.gain.setValueAtTime(0.36, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-          o.connect(g); g.connect(dest);
-          o.start(t); o.stop(t + 0.36);
+          o.frequency.setValueAtTime(105, t); o.frequency.exponentialRampToValueAtTime(34, t + 0.28);
+          g.gain.setValueAtTime(0.32, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+          o.connect(g); g.connect(dest); o.start(t); o.stop(t + 0.33);
         }
-
-        function playClick(t) {
+        function click(t) {
           const o = ac.createOscillator(), g = ac.createGain();
-          o.type = 'triangle';
-          o.frequency.setValueAtTime(1800, t);
-          o.frequency.exponentialRampToValueAtTime(600, t + 0.025);
-          g.gain.setValueAtTime(0.06, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
-          o.connect(g); g.connect(dest);
-          o.start(t); o.stop(t + 0.035);
+          o.type = 'triangle'; o.frequency.setValueAtTime(1750, t); o.frequency.exponentialRampToValueAtTime(550, t + 0.02);
+          g.gain.setValueAtTime(0.055, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.025);
+          o.connect(g); g.connect(dest); o.start(t); o.stop(t + 0.03);
         }
 
-        // Layer 2 & 3: Schedule Whoosh + Sub-Drop on every scene cut + UI Clicks on words
         let acc = 0;
         scenes.forEach((sc, idx) => {
-          playSubDrop(now + acc);
-          if (idx > 0) playWhoosh(now + Math.max(0, acc - 0.12));
-          sc.words.forEach((_, wi) => playClick(now + acc + 0.08 + wi * 0.13));
+          subDrop(now + acc);
+          if (idx > 0) whoosh(now + Math.max(0, acc - 0.12));
+          sc.words.forEach((_, wi) => click(now + acc + 0.06 + wi * 0.11));
           acc += sc.dur;
         });
 
-        // Layer 1: Custom MP3 OR Selected Music Vibe (skip music bed if 'sfxonly')
         if (customAudioBuffer) {
-          const src = ac.createBufferSource();
-          src.buffer = customAudioBuffer;
-          const g = ac.createGain();
-          g.gain.setValueAtTime(0.72, now);
-          g.gain.linearRampToValueAtTime(0.001, now + total);
-          src.connect(g); g.connect(dest);
-          src.start(now, 0, total);
-          return;
-        }
-        if (curVibe === 'sfxonly') return;
-
-        const bpm = curVibe === 'phonk' ? 132 : curVibe === 'wedding' ? 92 : 124;
-        const step = 60 / bpm / 2;
-        const count = Math.ceil(total / step);
-        const houseChords = [[220, 261.63, 329.63], [174.61, 220, 261.63], [196, 246.94, 293.66], [164.81, 196, 246.94]];
-        const phonkNotes = [65.41, 65.41, 77.78, 87.31, 65.41, 98.0, 87.31, 77.78];
-
-        for (let i = 0; i < count; i++) {
-          const t = now + i * step;
-          if (curVibe === 'wedding') {
-            if (i % 2 === 0) {
-              const ch = houseChords[Math.floor(i / 4) % houseChords.length];
-              const note = ch[(i / 2) % ch.length] * 2;
-              const o = ac.createOscillator(), g = ac.createGain();
-              o.type = 'sine'; o.frequency.value = note;
-              g.gain.setValueAtTime(0.001, t);
-              g.gain.linearRampToValueAtTime(0.08, t + 0.03);
-              g.gain.exponentialRampToValueAtTime(0.001, t + step * 3.5);
-              o.connect(g); g.connect(dest); o.start(t); o.stop(t + step * 3.6);
-            }
-          } else {
-            // Punchy kick
-            if (i % 2 === 0) {
-              const o = ac.createOscillator(), g = ac.createGain();
-              o.frequency.setValueAtTime(curVibe === 'phonk' ? 150 : 125, t);
-              o.frequency.exponentialRampToValueAtTime(38, t + 0.13);
-              g.gain.setValueAtTime(0.28, t);
-              g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
-              o.connect(g); g.connect(dest); o.start(t); o.stop(t + 0.17);
-            }
-            // Offbeat hi-hat
-            if (i % 2 === 1) {
-              const src = ac.createBufferSource(); src.buffer = nBuf;
-              const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7500;
-              const g = ac.createGain();
-              g.gain.setValueAtTime(0.045, t);
-              g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-              src.connect(hp); hp.connect(g); g.connect(dest); src.start(t); src.stop(t + 0.06);
-            }
-            // Bass / Pad
-            if (curVibe === 'phonk') {
-              const o = ac.createOscillator(), g = ac.createGain();
-              o.type = 'sawtooth';
-              o.frequency.value = phonkNotes[i % phonkNotes.length];
-              const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 320;
-              g.gain.setValueAtTime(0.11, t);
-              g.gain.exponentialRampToValueAtTime(0.001, t + step * 0.9);
-              o.connect(lp); lp.connect(g); g.connect(dest); o.start(t); o.stop(t + step);
-            } else if (i % 4 === 0) {
-              const ch = houseChords[(i / 4) % houseChords.length];
-              ch.forEach(freq => {
-                const o = ac.createOscillator(), g = ac.createGain();
-                o.type = 'triangle'; o.frequency.value = freq;
-                g.gain.setValueAtTime(0.001, t);
-                g.gain.linearRampToValueAtTime(0.04, t + 0.06);
-                g.gain.exponentialRampToValueAtTime(0.001, t + step * 3.8);
-                o.connect(g); g.connect(dest); o.start(t); o.stop(t + step * 3.9);
-              });
-            }
-          }
+          const s = ac.createBufferSource(); s.buffer = customAudioBuffer;
+          const g = ac.createGain(); g.gain.setValueAtTime(0.75, now); g.gain.linearRampToValueAtTime(0.001, now + total);
+          s.connect(g); g.connect(dest); s.start(now, 0, total);
         }
       }
 
@@ -565,53 +541,41 @@
       function runReel(record) {
         stopAll();
         const scenes = SCRIPTS[curId];
-        playBtn.disabled = true;
-        exportBtn.disabled = true;
-
+        playBtn.disabled = true; exportBtn.disabled = true;
         const ac = new (window.AudioContext || window.webkitAudioContext)();
         activeAc = ac;
         let recorder = null, chunks = [];
 
         if (record) {
           recBadge.classList.add('on');
-          statusEl.textContent = 'Đang render video Pro 9:16 + 3 lớp âm thanh...';
+          statusEl.textContent = 'Đang render video UI thật 9:16 + SFX Pro...';
           const dest = ac.createMediaStreamDestination();
-          buildSoundEngine(ac, scenes, dest);
-          buildSoundEngine(ac, scenes, ac.destination);
-          const stream = new MediaStream([
-            ...canvas.captureStream(30).getVideoTracks(),
-            ...dest.stream.getAudioTracks()
-          ]);
-          const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
-            ? 'video/webm;codecs=vp9,opus' : 'video/webm';
-          recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5000000 });
+          buildAudio(ac, scenes, dest);
+          buildAudio(ac, scenes, ac.destination);
+          const stream = new MediaStream([...canvas.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+          const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm';
+          recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5500000 });
           recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
           recorder.onstop = () => {
             recBadge.classList.remove('on');
-            const blob = new Blob(chunks, { type: 'video/webm' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `TranGiaHuy_${curId}_PRO_9x16.webm`;
-            a.click();
-            statusEl.textContent = `✓ Đã xuất xong TranGiaHuy_${curId}_PRO_9x16.webm!`;
+            const url = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+            const a = document.createElement('a'); a.href = url; a.download = `TranGiaHuy_${curId}_UI_Reel.webm`; a.click();
+            statusEl.textContent = `✓ Đã tải xong TranGiaHuy_${curId}_UI_Reel.webm! Up lên TikTok ghép nhạc Vpop ngay.`;
             playBtn.disabled = false; exportBtn.disabled = false;
           };
           recorder.start();
         } else {
-          statusEl.textContent = 'Đang phát bản Pro (Whip-Pan + Kinetic Words + 3-Layer SFX)...';
-          buildSoundEngine(ac, scenes, ac.destination);
+          statusEl.textContent = 'Đang phát bản xem trước UI thật tự cuộn...';
+          buildAudio(ac, scenes, ac.destination);
         }
 
         const t0 = performance.now();
         function step(now) {
-          const el = (now - t0) / 1000;
-          if (drawFrame(el)) {
-            rafId = requestAnimationFrame(step);
-          } else {
+          if (drawFrame((now - t0) / 1000)) { rafId = requestAnimationFrame(step); }
+          else {
             if (recorder && recorder.state === 'recording') recorder.stop();
             else {
-              statusEl.textContent = 'Phát xong! Bấm "Xuất Video 9:16" để tải file về đăng TikTok.';
+              statusEl.textContent = 'Phát xong! Bấm "Xuất Video 9:16" để tải về đăng TikTok.';
               playBtn.disabled = false; exportBtn.disabled = false;
             }
             if (activeAc) { activeAc.close().catch(() => {}); activeAc = null; }
@@ -622,7 +586,6 @@
 
       playBtn.onclick = () => runReel(false);
       exportBtn.onclick = () => runReel(true);
-      setTimeout(() => drawFrame(0.9), 350);
     })();
   </script>
 </body>
