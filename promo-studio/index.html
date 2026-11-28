@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROMO REEL STUDIO — Trần Gia Huy (9:16 TikTok / Reels Exporter)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709; --surface: #111216; --ink: #f2f2ee; --muted: #8a8f98;
+      --line: rgba(242, 242, 238, 0.12); --signal: #ff3b1f; --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+    }
+    .studio {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .studio { grid-template-columns: 1fr; } }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+    }
+    canvas#reel {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .rec-badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 59, 31, 0.9);
+      color: #fff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 600;
+      display: none;
+    }
+    .rec-badge.on { display: inline-block; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 26px;
+      display: grid;
+      gap: 20px;
+    }
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--signal);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
+    p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+    .presets { display: grid; gap: 8px; }
+    .preset {
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      background: #0b0c0f;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .preset:hover { border-color: rgba(255, 255, 255, 0.3); }
+    .preset.active { border-color: var(--signal); background: rgba(255, 59, 31, 0.08); }
+    .preset strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .preset small { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      background: #0b0c0f;
+      color: var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn-primary:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+    .btn-rec { background: var(--signal); border-color: var(--signal); color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .prog-wrap {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .prog-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--signal);
+      transition: width 0.1s linear;
+    }
+    .status {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--ok);
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="studio">
+    <div class="phone-frame">
+      <canvas id="reel" width="720" height="1280"></canvas>
+      <div class="rec-badge" id="recBadge">● REC 9:16</div>
+    </div>
+
+    <div class="panel">
+      <div>
+        <div class="kicker">PROMO REEL STUDIO · 9:16 VERTICAL</div>
+        <h1>Dựng &amp; Xuất Video TikTok / Reels Tự Động</h1>
+        <p style="margin-top:8px;">
+          Chọn 1 kịch bản bên dưới, bấm <b>Xem thử</b> (có nhạc beat &amp; chuyển cảnh mượt), hoặc bấm <b>Xuất Video</b> để tải thẳng file video dọc về đăng TikTok / Reels / Threads.
+        </p>
+      </div>
+
+      <div class="presets" id="presets">
+        <button class="preset active" data-id="showcase" type="button">
+          <strong>01 · Showcase Tổng Hợp (18s) — Khuyên đăng đầu tiên</strong>
+          <small>6 dự án web + nhạc beat + CTA huymurad12-design.github.io</small>
+        </button>
+        <button class="preset" data-id="wedding" type="button">
+          <strong>02 · Quảng Bá Thiệp Cưới Online (15s)</strong>
+          <small>Đánh thẳng trend Gen Z · Đếm ngược + RSVP + VietQR 249k</small>
+        </button>
+        <button class="preset" data-id="editor" type="button">
+          <strong>03 · Quảng Bá Dịch Vụ Edit Video + Web (15s)</strong>
+          <small>Nhận Edit Reels 79k &amp; Dựng Web từ 99k · Không cọc trước</small>
+        </button>
+      </div>
+
+      <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="playBtn" type="button">▶ Xem thử ngay</button>
+        <button class="btn btn-rec" id="exportBtn" type="button">⬇ Xuất &amp; Tải Video</button>
+        <a class="btn" href="../index.html">← Về trang chủ</a>
+      </div>
+
+      <div class="status" id="status">Sẵn sàng — Bấm "Xem thử ngay" để nghe nhạc &amp; xem hiệu ứng cắt cảnh.</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const canvas = document.getElementById('reel');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const progBar = document.getElementById('progBar');
+      const statusEl = document.getElementById('status');
+      const recBadge = document.getElementById('recBadge');
+      const playBtn = document.getElementById('playBtn');
+      const exportBtn = document.getElementById('exportBtn');
+
+      /* Preload all editorial images */
+      const imgPaths = {
+        wedding: '../demos/assets/wedding.jpg',
+        nail: '../demos/assets/nail-spa.jpg',
+        setup: '../demos/assets/creator-setup.jpg',
+        dalat: '../demos/assets/gift-dalat.jpg',
+        dev: '../demos/assets/dev-workspace.jpg',
+        coffee: '../demos/assets/coffee-pour.jpg'
+      };
+      const imgs = {};
+      Object.entries(imgPaths).forEach(([k, src]) => {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.src = src;
+        imgs[k] = im;
+      });
+
+      /* 3 Ready-to-Post Vertical Video Scripts */
+      const SCRIPTS = {
+        showcase: [
+          { dur: 3.0, img: 'dev',     tag: '01 / VIBECODE STUDIO', title: 'SINH VIÊN IT TỰ CODE WEB\nGIÁ CHỈ TỪ 99K', sub: 'Xem thử 6 sản phẩm chạy thật bên dưới ↓', accent: '#ff3b1f' },
+          { dur: 3.0, img: 'wedding', tag: 'HOT TREND 2026',       title: 'THIỆP CƯỚI ONLINE\nCÓ VIETQR & LƯU LỜI CHÚC', sub: 'Đếm ngược · Bản đồ · Chỉ 249k trọn gói', accent: '#c69249' },
+          { dur: 3.0, img: 'nail',    tag: 'TIỆM NAIL / SPA',      title: 'MENU QR & ĐẶT LỊCH\nTỰ CỘNG TIỀN TRÊN PHONE', sub: 'Không tốn phí hosting hàng tháng', accent: '#e08a7e' },
+          { dur: 3.0, img: 'setup',   tag: 'CREATOR / TIKTOK',     title: 'BIO LINK 3D HOLO\n& NHẠC NỀN TƯƠNG TÁC', sub: 'Cực hút mắt khi gắn tiểu sử · 99k', accent: '#38bdf8' },
+          { dur: 3.0, img: 'coffee',  tag: 'SHOP / LANDING PAGE',  title: 'WEB BÁN HÀNG\nCÓ GIỎ HÀNG CHỐT ĐƠN', sub: 'Tốc độ tải dưới 1 giây · Full source', accent: '#d97745' },
+          { dur: 3.0, img: 'dalat',   tag: 'XEM DEMO TRƯỚC',       title: 'ƯNG Ý MỚI TRẢ TIỀN\nKHÔNG CỌC GÓI DƯỚI 200K', sub: 'huymurad12-design.github.io · Zalo 0394 401 247', accent: '#34d399' }
+        ],
+        wedding: [
+          { dur: 3.0, img: 'wedding', tag: 'THIỆP CƯỚI GEN Z',     title: 'ĐÁM CƯỚI 2026\nĐỪNG CHỈ GỬI ẢNH TĨNH', sub: 'Nâng cấp thành Website riêng siêu sang', accent: '#c69249' },
+          { dur: 3.0, img: 'dalat',   tag: 'CÁ NHÂN HÓA',          title: 'HIỆN TÊN TỪNG KHÁCH\nTHEO ĐƯỜNG LINK RIÊNG', sub: 'Tích hợp album ảnh & câu chuyện tình yêu', accent: '#e8a87c' },
+          { dur: 3.0, img: 'wedding', tag: 'TIỆN LỢI 100%',        title: 'RSVP XÁC NHẬN DỰ TIỆC\n& HỘP MỪNG VIETQR', sub: 'Mở 1 chạm trên Zalo · Có chỉ đường Maps', accent: '#ff3b1f' },
+          { dur: 3.0, img: 'nail',    tag: 'GIAO NHANH 24–48H',    title: 'TRỌN GÓI CHỈ 249K\nHOSTING MIỄN PHÍ', sub: 'Chỉnh sửa miễn phí đến khi ưng ý', accent: '#34d399' },
+          { dur: 3.0, img: 'wedding', tag: 'TEST NGAY',            title: 'BẤM XEM DEMO THẬT\nTRÊN BIO CỦA MÌNH', sub: 'huymurad12-design.github.io · Zalo 0394 401 247', accent: '#c69249' }
+        ],
+        editor: [
+          { dur: 3.0, img: 'setup',   tag: 'CREATIVE STUDIO',      title: 'CẦN EDIT REELS / TIKTOK\nCHỈ 79K / VIDEO?', sub: 'Cắt nhịp mượt · Sub động · Không đại trà', accent: '#ff3b1f' },
+          { dur: 3.0, img: 'dev',     tag: 'COMBO ĐỘC QUYỀN',      title: 'DỰNG WEB + VIDEO\nQUẢNG BÁ TRỌN GÓI', sub: 'Có sẵn web đẹp + clip đăng kênh ngay', accent: '#38bdf8' },
+          { dur: 3.0, img: 'coffee',  tag: 'TỐI ƯU CHUYỂN ĐỔI',    title: 'CHUẨN DỌC 9:16\nGIỮ CHÂN NGƯỜI XEM', sub: 'Hợp shop bán hàng, creator & sinh viên', accent: '#d97745' },
+          { dur: 3.0, img: 'dalat',   tag: 'UY TÍN LÀ SỐ 1',       title: 'XEM BẢN DEMO TRƯỚC\nƯNG MỚI THANH TOÁN', sub: 'Giao nhanh 12–24 giờ · Hỗ trợ nhiệt tình', accent: '#34d399' },
+          { dur: 3.0, img: 'setup',   tag: 'NHẮN NGAY HÔM NAY',    title: 'TRẦN GIA HUY STUDIO\nZALO 0394 401 247', sub: 'Xem đủ mẫu tại huymurad12-design.github.io', accent: '#ff3b1f' }
+        ]
+      };
+
+      let curId = 'showcase';
+      document.querySelectorAll('#presets .preset').forEach(b => {
+        b.onclick = () => {
+          document.querySelectorAll('#presets .preset').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          curId = b.dataset.id;
+          drawFrame(0);
+        };
+      });
+
+      /* Draw Cover Image with Smooth Ken Burns Zoom */
+      function drawCover(img, p, zoomDir) {
+        if (!img || !img.complete || !img.naturalWidth) {
+          ctx.fillStyle = '#0c0d11';
+          ctx.fillRect(0, 0, W, H);
+          return;
+        }
+        const scale = zoomDir > 0 ? (1.04 + p * 0.14) : (1.18 - p * 0.14);
+        const ar = img.naturalWidth / img.naturalHeight;
+        const car = W / H;
+        let dw, dh;
+        if (ar > car) { dh = H * scale; dw = dh * ar; }
+        else { dw = W * scale; dh = dw / ar; }
+        const ox = (W - dw) / 2 + Math.sin(p * Math.PI) * 18 * zoomDir;
+        const oy = (H - dh) / 2;
+        ctx.drawImage(img, ox, oy, dw, dh);
+      }
+
+      function drawFrame(elapsed) {
+        const scenes = SCRIPTS[curId];
+        const total = scenes.reduce((a, s) => a + s.dur, 0);
+        let acc = 0, sIdx = scenes.length - 1, localT = 0;
+        for (let i = 0; i < scenes.length; i++) {
+          if (elapsed < acc + scenes[i].dur) {
+            sIdx = i;
+            localT = elapsed - acc;
+            break;
+          }
+          acc += scenes[i].dur;
+        }
+        const sc = scenes[sIdx];
+        const p = Math.min(1, localT / sc.dur);
+
+        // 1. Background photo with Ken Burns motion
+        ctx.clearRect(0, 0, W, H);
+        drawCover(imgs[sc.img], p, sIdx % 2 === 0 ? 1 : -1);
+
+        // 2. Cinematic dark gradient + vignette
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, 'rgba(5,6,8,0.55)');
+        grad.addColorStop(0.45, 'rgba(5,6,8,0.28)');
+        grad.addColorStop(0.75, 'rgba(5,6,8,0.82)');
+        grad.addColorStop(1, 'rgba(5,6,8,0.96)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 3. Beat flash on cut (first 0.18s)
+        if (localT < 0.18) {
+          ctx.fillStyle = `rgba(255,255,255,${(1 - localT / 0.18) * 0.25})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // 4. Top header telemetry bar
+        ctx.fillStyle = 'rgba(242,242,238,0.75)';
+        ctx.font = '600 18px "JetBrains Mono", monospace';
+        ctx.fillText('TRẦN GIA HUY // STUDIO', 44, 72);
+        ctx.fillStyle = sc.accent;
+        ctx.fillText(`0${sIdx + 1}/0${scenes.length}`, W - 110, 72);
+
+        // Top progress segments
+        const segW = (W - 88 - (scenes.length - 1) * 8) / scenes.length;
+        for (let i = 0; i < scenes.length; i++) {
+          const sx = 44 + i * (segW + 8);
+          ctx.fillStyle = 'rgba(255,255,255,0.2)';
+          ctx.fillRect(sx, 92, segW, 4);
+          if (i < sIdx) {
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(sx, 92, segW, 4);
+          } else if (i === sIdx) {
+            ctx.fillStyle = sc.accent;
+            ctx.fillRect(sx, 92, segW * p, 4);
+          }
+        }
+
+        // 5. Kinetic slide-up typography
+        const ease = 1 - Math.pow(1 - Math.min(1, localT / 0.35), 3);
+        const yOff = (1 - ease) * 34;
+        ctx.save();
+        ctx.globalAlpha = ease;
+
+        // Pill tag
+        ctx.fillStyle = sc.accent;
+        ctx.fillRect(44, 835 + yOff, 10, 26);
+        ctx.fillStyle = '#f2f2ee';
+        ctx.font = '600 21px "JetBrains Mono", monospace';
+        ctx.fillText(sc.tag, 68, 856 + yOff);
+
+        // Main headline (2 lines)
+        ctx.font = '800 46px "Be Vietnam Pro", sans-serif';
+        ctx.fillStyle = '#ffffff';
+        const lines = sc.title.split('\n');
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, 44, 922 + idx * 60 + yOff);
+        });
+
+        // Sub caption
+        ctx.font = '500 24px "Be Vietnam Pro", sans-serif';
+        ctx.fillStyle = 'rgba(240,240,236,0.82)';
+        ctx.fillText(sc.sub, 44, 1068 + yOff);
+        ctx.restore();
+
+        // Bottom persistent handle
+        ctx.fillStyle = 'rgba(240,240,236,0.48)';
+        ctx.font = '500 18px "JetBrains Mono", monospace';
+        ctx.fillText('huymurad12-design.github.io', 44, H - 56);
+
+        progBar.style.width = Math.min(100, (elapsed / total) * 100) + '%';
+        return elapsed < total;
+      }
+
+      /* Synthesize Clean Electronic Beat via Web Audio API */
+      function startBeat(totalDur, destNode) {
+        const ac = destNode ? destNode.context : new (window.AudioContext || window.webkitAudioContext)();
+        const out = destNode || ac.destination;
+        const bpm = 120, beat = 60 / bpm;
+        const steps = Math.ceil(totalDur / (beat / 2));
+        const chords = [[220, 261.63, 329.63], [174.61, 220, 261.63], [196, 246.94, 293.66], [164.81, 196, 246.94]];
+
+        for (let i = 0; i < steps; i++) {
+          const t = ac.currentTime + i * (beat / 2);
+          // Kick on every even step
+          if (i % 2 === 0) {
+            const osc = ac.createOscillator();
+            const g = ac.createGain();
+            osc.frequency.setValueAtTime(135, t);
+            osc.frequency.exponentialRampToValueAtTime(38, t + 0.14);
+            g.gain.setValueAtTime(0.32, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+            osc.connect(g); g.connect(out);
+            osc.start(t); osc.stop(t + 0.19);
+          }
+          // Soft synth pad every 4 steps
+          if (i % 4 === 0) {
+            const ch = chords[(i / 4) % chords.length];
+            ch.forEach(freq => {
+              const o = ac.createOscillator();
+              const g = ac.createGain();
+              o.type = 'triangle';
+              o.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.001, t);
+              g.gain.linearRampToValueAtTime(0.045, t + 0.08);
+              g.gain.exponentialRampToValueAtTime(0.001, t + beat * 1.9);
+              o.connect(g); g.connect(out);
+              o.start(t); o.stop(t + beat * 1.95);
+            });
+          }
+        }
+        return ac;
+      }
+
+      let rafId = null, activeAc = null;
+      function stopAll() {
+        if (rafId) cancelAnimationFrame(rafId);
+        if (activeAc) { activeAc.close().catch(() => {}); activeAc = null; }
+      }
+
+      function runReel(record) {
+        stopAll();
+        const scenes = SCRIPTS[curId];
+        const total = scenes.reduce((a, s) => a + s.dur, 0);
+        playBtn.disabled = true;
+        exportBtn.disabled = true;
+
+        let recorder = null, chunks = [];
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        activeAc = ac;
+
+        if (record) {
+          recBadge.classList.add('on');
+          statusEl.textContent = 'Đang quay & render video 9:16 (chờ chạy hết 1 vòng)...';
+          const dest = ac.createMediaStreamDestination();
+          startBeat(total, dest);
+          startBeat(total, ac.destination);
+          const stream = new MediaStream([
+            ...canvas.captureStream(30).getVideoTracks(),
+            ...dest.stream.getAudioTracks()
+          ]);
+          const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+            ? 'video/webm;codecs=vp9,opus' : 'video/webm';
+          recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4500000 });
+          recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+          recorder.onstop = () => {
+            recBadge.classList.remove('on');
+            const blob = new Blob(chunks, { type: 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `TranGiaHuy_${curId}_9x16.webm`;
+            a.click();
+            statusEl.textContent = `✓ Đã xuất xong video TranGiaHuy_${curId}_9x16.webm! (Up thẳng lên TikTok / CapCut / Reels).`;
+            playBtn.disabled = false;
+            exportBtn.disabled = false;
+          };
+          recorder.start();
+        } else {
+          statusEl.textContent = 'Đang phát bản xem trước...';
+          startBeat(total, ac.destination);
+        }
+
+        const t0 = performance.now();
+        function step(now) {
+          const el = (now - t0) / 1000;
+          const keepGoing = drawFrame(el);
+          if (keepGoing) {
+            rafId = requestAnimationFrame(step);
+          } else {
+            if (recorder && recorder.state === 'recording') recorder.stop();
+            else {
+              statusEl.textContent = 'Phát xong! Bấm "Xuất & Tải Video" để lưu về máy đăng TikTok nhé.';
+              playBtn.disabled = false;
+              exportBtn.disabled = false;
+            }
+            if (activeAc) { activeAc.close().catch(() => {}); activeAc = null; }
+          }
+        }
+        rafId = requestAnimationFrame(step);
+      }
+
+      playBtn.onclick = () => runReel(false);
+      exportBtn.onclick = () => runReel(true);
+
+      // Initial preview frame once images load
+      setTimeout(() => drawFrame(0.6), 350);
+    })();
+  </script>
+</body>
+</html>
