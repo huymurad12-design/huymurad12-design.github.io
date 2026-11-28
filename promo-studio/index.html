@@ -149,13 +149,13 @@
       </div>
 
       <div>
-        <span class="sec-label">2. Chọn nhạc nền &amp; SFX (hoặc up nhạc trend MP3)</span>
+        <span class="sec-label">2. Chọn âm thanh (Khuyên dùng "Chỉ SFX" rồi ghép nhạc Trend ngay trên TikTok!)</span>
         <div class="music-row" id="musicRow">
-          <button class="m-btn active" data-vibe="house" type="button">Deep House Tech</button>
-          <button class="m-btn" data-vibe="phonk" type="button">Dark Bass / Phonk</button>
-          <button class="m-btn" data-vibe="wedding" type="button">Soft Piano Indie</button>
+          <button class="m-btn active" data-vibe="sfxonly" type="button">Chỉ SFX Pro (Ghép nhạc TikTok) ★</button>
+          <button class="m-btn" data-vibe="house" type="button">Deep House</button>
+          <button class="m-btn" data-vibe="wedding" type="button">Soft Piano</button>
           <label class="mp3-label">
-            + Chọn MP3 Trend
+            + Nạp MP3 Trend từ máy
             <input type="file" id="mp3Input" accept="audio/*" style="display:none;" />
           </label>
         </div>
@@ -228,7 +228,7 @@
       };
 
       let curId = 'showcase';
-      let curVibe = 'house';
+      let curVibe = 'sfxonly';
       let customAudioBuffer = null;
 
       document.querySelectorAll('#presets .preset').forEach(b => {
@@ -481,17 +481,18 @@
           acc += sc.dur;
         });
 
-        // Layer 1: Custom MP3 OR Selected Music Vibe
+        // Layer 1: Custom MP3 OR Selected Music Vibe (skip music bed if 'sfxonly')
         if (customAudioBuffer) {
           const src = ac.createBufferSource();
           src.buffer = customAudioBuffer;
           const g = ac.createGain();
-          g.gain.setValueAtTime(0.65, now);
+          g.gain.setValueAtTime(0.72, now);
           g.gain.linearRampToValueAtTime(0.001, now + total);
           src.connect(g); g.connect(dest);
           src.start(now, 0, total);
           return;
         }
+        if (curVibe === 'sfxonly') return;
 
         const bpm = curVibe === 'phonk' ? 132 : curVibe === 'wedding' ? 92 : 124;
         const step = 60 / bpm / 2;
