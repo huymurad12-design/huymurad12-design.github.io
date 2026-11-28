@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAIRO — Software Engineer Portfolio Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090a0d; --surface: #111318; --ink: #f1f5f9; --muted: #8b949e;
+      --line: rgba(255,255,255,0.1); --accent: #3b82f6; --green: #22c55e;
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #64748b;
+      --line: rgba(15,23,42,0.1); --accent: #2563eb; --green: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: "Be Vietnam Pro", sans-serif; line-height: 1.6;
+      padding: 24px 20px 60px; transition: background 0.25s, color 0.25s;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 36px;
+      font-family: "JetBrains Mono", monospace; font-size: 12px;
+    }
+    .pill-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); cursor: pointer;
+      font-family: "JetBrains Mono", monospace; font-size: 11px;
+    }
+    h1 {
+      font-family: "Be Vietnam Pro", sans-serif;
+      font-weight: 700;
+      font-size: clamp(28px, 4.2vw, 42px); line-height: 1.18; letter-spacing: -0.03em;
+      text-wrap: balance;
+      margin-bottom: 14px;
+    }
+    .lead { color: var(--muted); max-width: 580px; margin-bottom: 24px; font-size: 15px; }
+
+    /* Contribution Heatmap */
+    .heat-box {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px; margin-bottom: 32px;
+    }
+    .heat-top {
+      display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace;
+      font-size: 11px; color: var(--muted); margin-bottom: 12px;
+    }
+    .heat-grid {
+      display: grid; grid-template-columns: repeat(26, 1fr); gap: 4px;
+    }
+    .cell { aspect-ratio: 1; border-radius: 3px; background: rgba(128,128,128,0.14); }
+    .c1 { background: rgba(34, 197, 94, 0.28); }
+    .c2 { background: rgba(34, 197, 94, 0.55); }
+    .c3 { background: rgba(34, 197, 94, 0.9); }
+
+    /* Filterable Projects */
+    .filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .f-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--muted); font-size: 12px; cursor: pointer;
+    }
+    .f-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .proj {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 20px; transition: transform 0.2s, border-color 0.2s;
+    }
+    .proj:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .proj small { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--accent); }
+    .proj h3 { font-size: 16px; margin: 6px 0; }
+    .proj p { font-size: 13px; color: var(--muted); }
+    .tags { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+    .tags span {
+      font-family: "JetBrains Mono", monospace; font-size: 10px;
+      padding: 3px 8px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted);
+    }
+
+    /* Command Palette Modal */
+    .cmd-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(6px);
+      display: none; place-items: center; z-index: 50; padding: 16px;
+    }
+    .cmd-bg.open { display: grid; }
+    .cmd-box {
+      width: 100%; max-width: 440px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    }
+    .cmd-in {
+      width: 100%; padding: 14px 16px; border: 0; border-bottom: 1px solid var(--line);
+      background: transparent; color: var(--ink); font-family: "JetBrains Mono", monospace;
+      font-size: 13px; outline: none;
+    }
+    .cmd-item {
+      padding: 12px 16px; font-size: 13px; cursor: pointer;
+      display: flex; justify-content: space-between;
+    }
+    .cmd-item:hover { background: rgba(59,130,246,0.14); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <strong>KAIRO.DEV</strong>
+      <div style="display:flex;gap:8px;">
+        <button class="pill-btn" id="cmdBtn" type="button">⌘K Menu</button>
+        <button class="pill-btn" id="themeBtn" type="button">Light / Dark</button>
+      </div>
+    </header>
+
+    <h1>Xây dựng sản phẩm Web tốc độ cao &amp; giao diện sắc nét.</h1>
+    <p class="lead">Full-stack Student Developer chuyên React, TypeScript &amp; Node.js. Mẫu Portfolio chuẩn quốc tế giúp nổi bật ngay khi gửi CV ứng tuyển thực tập hoặc Freelance.</p>
+
+    <div style="margin-bottom:24px;border-radius:16px;overflow:hidden;border:1px solid var(--line);height:210px;position:relative;">
+      <img src="assets/dev-workspace.jpg" alt="Kairo Dev Workstation" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      <div style="position:absolute;inset:auto 0 0 0;padding:22px 18px 14px;background:linear-gradient(transparent,rgba(9,10,13,0.88));display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#cbd5e1;">
+        <span>WORKSPACE // MINIMALIST ARCHITECTURE</span>
+        <span style="color:var(--green);">LIGHTHOUSE 99/100</span>
+      </div>
+    </div>
+
+    <div class="heat-box">
+      <div class="heat-top">
+        <span>GITHUB ACTIVITY · 412 COMMITS THIS YEAR</span>
+        <span style="color:var(--green);">● Open to Intern / Freelance</span>
+      </div>
+      <div class="heat-grid" id="heat"></div>
+    </div>
+
+    <div class="filters">
+      <button class="f-btn active" data-f="all">Tất cả (3)</button>
+      <button class="f-btn" data-f="web">Web App</button>
+      <button class="f-btn" data-f="ai">AI Tool</button>
+    </div>
+
+    <div class="proj-grid" id="projGrid">
+      <article class="proj" data-cat="web">
+        <div style="height:118px;border-radius:10px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line);">
+          <img src="assets/dev-workspace.jpg" alt="FinTrack UI" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <small>01 / WEB APP</small>
+        <h3>FinTrack Realtime</h3>
+        <p>Dashboard quản lý chi tiêu sinh viên, biểu đồ dòng tiền trực quan và đồng bộ đám mây.</p>
+        <div class="tags"><span>React</span><span>Tailwind</span><span>Supabase</span></div>
+      </article>
+      <article class="proj" data-cat="ai">
+        <div style="height:118px;border-radius:10px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line);">
+          <img src="assets/creator-setup.jpg" alt="NoteSpark AI" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <small>02 / AI TOOL</small>
+        <h3>NoteSpark AI</h3>
+        <p>Tóm tắt bài giảng PDF thành flashcard ôn thi tự động chỉ trong 5 giây.</p>
+        <div class="tags"><span>Next.js</span><span>Gemini API</span><span>TypeScript</span></div>
+      </article>
+      <article class="proj" data-cat="web">
+        <div style="height:118px;border-radius:10px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line);">
+          <img src="assets/coffee-pour.jpg" alt="Kohi Storefront" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <small>03 / WEB APP</small>
+        <h3>Kōhī Storefront</h3>
+        <p>Giao diện thương mại điện tử tối ưu Core Web Vitals 99/100 điểm Lighthouse.</p>
+        <div class="tags"><span>Vite</span><span>Stripe</span><span>GSAP</span></div>
+      </article>
+    </div>
+
+    <div style="margin-top:34px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-align:center;">
+      CRAFTED BY TRẦN GIA HUY STUDIO
+    </div>
+  </div>
+
+  <div class="cmd-bg" id="cmdBg">
+    <div class="cmd-box">
+      <input class="cmd-in" placeholder="Gõ lệnh hoặc chọn nhanh..." readonly />
+      <div class="cmd-item" id="cTheme"><span>Đổi giao diện Sáng / Tối</span><span>↵</span></div>
+      <div class="cmd-item" id="cCv"><span>Tải xuống CV PDF</span><span>PDF</span></div>
+      <div class="cmd-item" id="cClose"><span>Đóng Command Palette</span><span>ESC</span></div>
+    </div>
+  </div>
+
+  <script>
+    // Heatmap
+    const heat = document.getElementById('heat');
+    for (let i = 0; i < 104; i++) {
+      const d = document.createElement('div');
+      const r = Math.random();
+      d.className = 'cell' + (r > 0.78 ? ' c3' : r > 0.52 ? ' c2' : r > 0.28 ? ' c1' : '');
+      heat.appendChild(d);
+    }
+    // Theme toggle
+    function toggleTheme() {
+      const h = document.documentElement;
+      h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+    document.getElementById('themeBtn').onclick = toggleTheme;
+    // Filters
+    document.querySelectorAll('.f-btn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('.f-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.f;
+        document.querySelectorAll('.proj').forEach(p => {
+          p.style.display = (f === 'all' || p.dataset.cat === f) ? 'block' : 'none';
+        });
+      };
+    });
+    // Command Palette
+    const cmdBg = document.getElementById('cmdBg');
+    document.getElementById('cmdBtn').onclick = () => cmdBg.classList.add('open');
+    document.getElementById('cClose').onclick = () => cmdBg.classList.remove('open');
+    document.getElementById('cTheme').onclick = () => { toggleTheme(); cmdBg.classList.remove('open'); };
+    document.getElementById('cCv').onclick = () => { alert('Demo: Đã kích hoạt tải CV PDF!'); cmdBg.classList.remove('open'); };
+    cmdBg.onclick = e => { if (e.target === cmdBg) cmdBg.classList.remove('open'); };
+  </script>
+</body>
+</html>

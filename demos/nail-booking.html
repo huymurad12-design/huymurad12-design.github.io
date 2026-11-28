@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SORA NAIL &amp; SPA — Bảng Giá QR &amp; Đặt Lịch Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f5; --surface: #ffffff; --ink: #221d1c; --muted: #786e6c;
+      --rose: #be6e64; --rose-soft: rgba(190, 110, 100, 0.12); --line: rgba(34, 29, 28, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: "Be Vietnam Pro", sans-serif; line-height: 1.55; padding-bottom: 92px;
+    }
+    .wrap { max-width: 580px; margin: 0 auto; padding: 0 18px; }
+    header {
+      padding: 28px 0 20px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .brand { font-family: "Cormorant Garamond", serif; font-size: 30px; font-weight: 700; line-height: 1; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .badge {
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+      padding: 5px 10px; border-radius: 999px; background: var(--rose-soft); color: var(--rose);
+    }
+
+    .tabs { display: flex; gap: 8px; margin: 20px 0 16px; overflow-x: auto; }
+    .tab {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .menu { display: grid; gap: 10px; }
+    .svc {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 15px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .svc.picked { border-color: var(--rose); background: var(--rose-soft); }
+    .svc strong { display: block; font-size: 14.5px; }
+    .svc small { font-size: 12px; color: var(--muted); }
+    .price { font-family: "JetBrains Mono", monospace; font-size: 13.5px; font-weight: 600; color: var(--rose); }
+
+    .slot-box {
+      margin-top: 22px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 18px;
+    }
+    .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .slot {
+      padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg);
+      font-family: "JetBrains Mono", monospace; font-size: 12px; text-align: center; cursor: pointer;
+    }
+    .slot.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+    .bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line); padding: 12px 18px;
+    }
+    .bar-in {
+      max-width: 580px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .book-btn {
+      padding: 11px 20px; border-radius: 999px; border: 0;
+      background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .done-banner {
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      background: #ecfdf5; border: 1px solid #86efac; color: #166534; font-size: 13px;
+    }
+    .done-banner.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">SORA STUDIO</div>
+        <div class="sub">Nail Hàn Quốc &amp; Gội đầu dưỡng sinh · Q.3, TP.HCM</div>
+      </div>
+      <span class="badge">9:00 – 21:00</span>
+    </header>
+
+    <div style="margin:18px 0 4px;border-radius:16px;overflow:hidden;border:1px solid var(--line);height:190px;position:relative;box-shadow:0 14px 32px rgba(34,29,28,0.08);">
+      <img src="assets/nail-spa.jpg" alt="Sora Nail & Spa Studio" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      <div style="position:absolute;inset:auto 0 0 0;padding:24px 16px 12px;background:linear-gradient(transparent,rgba(34,29,28,0.68));color:#fff;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;">
+        <span><b>Không gian riêng tư chuẩn Hàn</b></span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;">★ 4.9 (240+)</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-cat="nail">Làm Móng</button>
+      <button class="tab" data-cat="spa">Gội Đầu &amp; Spa</button>
+      <button class="tab" data-cat="mi">Nối Mi</button>
+    </div>
+
+    <div class="menu" id="menu">
+      <div class="svc picked" data-cat="nail" data-name="Sơn Gel Hàn Quốc" data-price="149000">
+        <div><strong>Sơn Gel Hàn Quốc (Nhặt da + Dưỡng)</strong><small>45 phút · Bền màu 3–4 tuần</small></div>
+        <span class="price">149k</span>
+      </div>
+      <div class="svc" data-cat="nail" data-name="Úp Móng + Thiết Kế 4 Ngón" data-price="249000">
+        <div><strong>Úp Móng Form Tự Nhiên + Design</strong><small>75 phút · Tặng kèm charm cơ bản</small></div>
+        <span class="price">249k</span>
+      </div>
+      <div class="svc" data-cat="spa" data-name="Gội Đầu Thảo Dược 60p" data-price="179000" style="display:none;">
+        <div><strong>Gội Đầu Dưỡng Sinh Thảo Dược</strong><small>60 phút · Massage cổ vai gáy chuyên sâu</small></div>
+        <span class="price">179k</span>
+      </div>
+      <div class="svc" data-cat="mi" data-name="Nối Mi Tự Nhiên Anime" data-price="220000" style="display:none;">
+        <div><strong>Nối Mi Thiết Kế Tự Nhiên / Anime</strong><small>60 phút · Bảo hành dặm trong 5 ngày</small></div>
+        <span class="price">220k</span>
+      </div>
+    </div>
+
+    <div class="slot-box">
+      <strong style="font-size:13.5px;">Chọn khung giờ giữ chỗ hôm nay</strong>
+      <div class="slots" id="slots">
+        <div class="slot">10:00</div>
+        <div class="slot active">14:00</div>
+        <div class="slot">16:30</div>
+        <div class="slot">19:00</div>
+      </div>
+      <div class="done-banner" id="doneBanner"></div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="bar-in">
+      <div>
+        <div style="font-size:11.5px;color:var(--muted);">Tạm tính (<span id="cnt">1</span> dịch vụ)</div>
+        <strong style="font-size:17px;" id="tot">149.000đ</strong>
+      </div>
+      <button class="book-btn" id="bookBtn" type="button">Đặt lịch giữ chỗ →</button>
+    </div>
+  </div>
+
+  <script>
+    const svcs = [...document.querySelectorAll('.svc')];
+    const slots = [...document.querySelectorAll('.slot')];
+    let pickedSlot = '14:00';
+
+    document.querySelectorAll('.tab').forEach(t => {
+      t.onclick = () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        svcs.forEach(s => s.style.display = s.dataset.cat === t.dataset.cat ? 'flex' : 'none');
+      };
+    });
+
+    function calc() {
+      const picked = svcs.filter(s => s.classList.contains('picked'));
+      const sum = picked.reduce((a, s) => a + parseInt(s.dataset.price, 10), 0);
+      document.getElementById('cnt').textContent = picked.length;
+      document.getElementById('tot').textContent = sum.toLocaleString('vi-VN') + 'đ';
+    }
+    svcs.forEach(s => s.onclick = () => { s.classList.toggle('picked'); calc(); });
+    slots.forEach(sl => sl.onclick = () => {
+      slots.forEach(x => x.classList.remove('active'));
+      sl.classList.add('active'); pickedSlot = sl.textContent;
+    });
+
+    document.getElementById('bookBtn').onclick = () => {
+      const names = svcs.filter(s => s.classList.contains('picked')).map(s => s.dataset.name);
+      const b = document.getElementById('doneBanner');
+      b.innerHTML = `<b>✓ Đã giữ lịch lúc ${pickedSlot}!</b> Dịch vụ: ${names.join(', ') || 'Tư vấn trực tiếp'}. Tiệm sẽ xác nhận qua Zalo trong 3 phút.`;
+      b.classList.add('show');
+    };
+  </script>
+</body>
+</html>

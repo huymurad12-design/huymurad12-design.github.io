@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURORA — Thiệp Quà Tặng Tương Tác</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf6f0;
+      --ink: #231e1b;
+      --muted: #766a62;
+      --gold: #c69249;
+      --rose: #c94a4a;
+      --line: rgba(35, 30, 27, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #fffdf9, #f2e8dc 100%);
+      color: var(--ink);
+      font-family: "Be Vietnam Pro", sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+    canvas#fx {
+      position: fixed; inset: 0; pointer-events: none; z-index: 20;
+    }
+    .stage {
+      width: 100%; max-width: 520px; text-align: center; position: relative; z-index: 5;
+    }
+    .kicker {
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(34px, 6vw, 48px);
+      font-weight: 700; line-height: 1.05; margin-bottom: 10px;
+    }
+    .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+
+    /* Envelope */
+    .envelope {
+      position: relative;
+      background: #fffdf9;
+      border: 1px solid rgba(198, 146, 73, 0.35);
+      border-radius: 18px;
+      padding: 40px 26px;
+      box-shadow: 0 24px 55px rgba(85, 58, 32, 0.12);
+      transition: transform 0.35s ease;
+    }
+    .seal {
+      width: 68px; height: 68px; border-radius: 50%;
+      margin: 0 auto 18px;
+      background: radial-gradient(circle at 35% 35%, #df6565, #9e2626);
+      color: #fff6ea;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px; font-style: italic; font-weight: 700;
+      display: grid; place-items: center;
+      box-shadow: 0 8px 20px rgba(158, 38, 38, 0.35);
+      cursor: pointer; border: 2px solid rgba(255, 240, 220, 0.45);
+      transition: transform 0.25s ease;
+    }
+    .seal:hover { transform: scale(1.08) rotate(-4deg); }
+
+    .letter {
+      display: none; text-align: left; animation: rise 0.5s ease;
+    }
+    .letter.open { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    .letter-text {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px; line-height: 1.6; color: #2b2420;
+      margin-bottom: 22px; min-height: 98px;
+    }
+
+    /* Polaroid Memory Deck */
+    .deck-wrap {
+      margin: 18px 0 20px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f5ede2;
+      border: 1px dashed rgba(198, 146, 73, 0.5);
+      text-align: center;
+    }
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 24px;
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      max-width: 260px;
+      margin: 0 auto 12px;
+      transform: rotate(-1.5deg);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .polaroid:hover { transform: rotate(1.5deg) scale(1.02); }
+    .photo-art {
+      height: 145px; border-radius: 4px;
+      display: grid; place-items: center;
+      color: #fff; font-family: "Cormorant Garamond", serif;
+      font-size: 26px; font-style: italic;
+    }
+    .photo-cap {
+      margin-top: 10px; font-size: 12.5px; color: var(--muted);
+    }
+    .btn {
+      padding: 10px 20px; border-radius: 999px; border: 1px solid var(--ink);
+      background: var(--ink); color: var(--paper);
+      font-size: 12.5px; font-weight: 500; cursor: pointer;
+    }
+    .btn-outline { background: transparent; color: var(--ink); margin-left: 6px; }
+    .foot {
+      margin-top: 20px; font-family: "JetBrains Mono", monospace;
+      font-size: 10px; letter-spacing: 0.15em; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div class="stage">
+    <div class="kicker">SPECIAL EDITION · INTERACTIVE GIFT</div>
+    <h1>Happy Birthday, Linh</h1>
+    <p class="sub">Một món quà nhỏ được code riêng — bấm vào dấu sáp đỏ để mở thiệp.</p>
+
+    <div class="envelope">
+      <div id="closedView">
+        <div style="height:155px;border-radius:12px;overflow:hidden;margin-bottom:20px;border:1px solid rgba(198,146,73,0.3);position:relative;">
+          <img src="assets/gift-dalat.jpg" alt="Kỷ niệm Đà Lạt" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <div style="position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(35,30,27,0.55));"></div>
+        </div>
+        <button class="seal" id="openBtn" type="button">Mở</button>
+        <div style="font-size:13px;color:var(--muted);">Chạm vào dấu sáp để bóc niêm phong &amp; bắn pháo giấy ✨</div>
+      </div>
+
+      <div class="letter" id="openView">
+        <div class="kicker" style="margin-bottom:6px;">GỬI NGƯỜI ĐẶC BIỆT</div>
+        <div class="letter-text" id="typed"></div>
+
+        <div class="deck-wrap">
+          <div class="polaroid" id="polaroid">
+            <div class="photo-art" id="photoArt" style="background:url('assets/gift-dalat.jpg') center/cover no-repeat;text-shadow:0 2px 12px rgba(0,0,0,0.65);">Đà Lạt · 2025</div>
+            <div class="photo-cap" id="photoCap">Chuyến đi mưa đầu tiên cùng nhau (1/3)</div>
+          </div>
+          <button class="btn" id="nextPhoto" type="button">Lật ảnh kỷ niệm →</button>
+          <button class="btn btn-outline" id="boomBtn" type="button">Bắn pháo giấy 🎉</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">CRAFTED BY TRẦN GIA HUY STUDIO</div>
+  </div>
+
+  <script>
+    // Confetti physics canvas
+    const c = document.getElementById('fx');
+    const ctx = c.getContext('2d');
+    let W, H, bits = [];
+    function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
+    resize(); addEventListener('resize', resize);
+
+    function burst() {
+      const colors = ['#c94a4a', '#c69249', '#e8a87c', '#231e1b', '#f4d35e'];
+      for (let i = 0; i < 85; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 3 + Math.random() * 8;
+        bits.push({
+          x: W / 2, y: H * 0.42,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3,
+          s: 4 + Math.random() * 6, r: Math.random() * 6,
+          vr: (Math.random() - 0.5) * 0.25,
+          col: colors[i % colors.length], life: 1
+        });
+      }
+    }
+    function loop() {
+      requestAnimationFrame(loop);
+      ctx.clearRect(0, 0, W, H);
+      bits = bits.filter(b => b.life > 0.02);
+      bits.forEach(b => {
+        b.x += b.vx; b.y += b.vy; b.vy += 0.18; b.r += b.vr; b.life -= 0.011;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r);
+        ctx.globalAlpha = b.life; ctx.fillStyle = b.col;
+        ctx.fillRect(-b.s / 2, -b.s / 2, b.s, b.s * 0.6);
+        ctx.restore();
+      });
+    }
+    loop();
+
+    // Typewriter letter
+    const msg = "Chúc tuổi mới của cậu luôn rực rỡ, bình an và đạt được mọi điều cậu đang ấp ủ. Cảm ơn vì đã luôn là nguồn năng lượng tích cực mỗi ngày!";
+    const typed = document.getElementById('typed');
+    function typeIt() {
+      let i = 0; typed.textContent = '';
+      const iv = setInterval(() => {
+        typed.textContent += msg[i++];
+        if (i >= msg.length) clearInterval(iv);
+      }, 28);
+    }
+
+    document.getElementById('openBtn').addEventListener('click', () => {
+      document.getElementById('closedView').style.display = 'none';
+      document.getElementById('openView').classList.add('open');
+      burst(); typeIt();
+    });
+    document.getElementById('boomBtn').addEventListener('click', burst);
+
+    // Polaroid Deck (3 real 35mm film photos)
+    const memories = [
+      { bg: "url('assets/gift-dalat.jpg') center/cover no-repeat", title: 'Đà Lạt · 2025', cap: 'Chuyến đi mưa đầu tiên cùng nhau (1/3)' },
+      { bg: "url('assets/gift-saigon.jpg') center/cover no-repeat", title: 'Saigon Night', cap: 'Ly cà phê sữa đá lúc 11 giờ đêm (2/3)' },
+      { bg: "url('assets/gift-cake.jpg') center/cover no-repeat", title: 'New Chapter', cap: 'Chúc tuổi mới thật nhiều niềm vui (3/3)' }
+    ];
+    let idx = 0;
+    function nextMem() {
+      idx = (idx + 1) % memories.length;
+      const m = memories[idx];
+      document.getElementById('photoArt').style.background = m.bg;
+      document.getElementById('photoArt').textContent = m.title;
+      document.getElementById('photoCap').textContent = m.cap;
+    }
+    document.getElementById('nextPhoto').addEventListener('click', nextMem);
+    document.getElementById('polaroid').addEventListener('click', nextMem);
+  </script>
+</body>
+</html>

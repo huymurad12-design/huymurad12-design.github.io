@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>TRẦN GIA HUY — Design Engineer &amp; Interactive Web Studio</title>
+  <meta name="description" content="Trần Gia Huy — Thiết kế & lập trình Web tương tác, WebGL/GLSL, Portfolio, Thiệp cưới online & Landing Page." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060607;
+      --bg-2: #0b0c0e;
+      --bg-3: #111216;
+      --ink: #f0f0ec;
+      --ink-2: #a0a3a8;
+      --muted: #5e626a;
+      --line: rgba(240, 240, 236, 0.11);
+      --line-hi: rgba(240, 240, 236, 0.24);
+      --signal: #ff3b1f;
+      --ok: #34d399;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      --serif: "Playfair Display", Georgia, serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--signal); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    /* 1px Top Scroll Progress Line */
+    #scrollLine {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--signal);
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    /* Optional Debug Architectural Grid (Toggle with G key) */
+    body.show-grid::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      background-image:
+        linear-gradient(to right, rgba(255, 59, 31, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 59, 31, 0.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    /* Subtle Film Grain */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 80;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Container with Architectural Side Rules */
+    .frame {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      min-height: 100vh;
+    }
+    @media (max-width: 1220px) {
+      .frame { border-left: 0; border-right: 0; }
+    }
+
+    /* Top Engineering Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(6, 6, 7, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 52px;
+      padding: 0 24px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    @media (max-width: 780px) {
+      .topbar { grid-template-columns: 1fr auto; padding: 0 16px; }
+      .tb-mid, .hide-sm { display: none !important; }
+    }
+    .tb-left { display: flex; align-items: center; gap: 14px; }
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .mark-sq {
+      width: 10px; height: 10px;
+      background: var(--signal);
+      display: inline-block;
+    }
+    .tb-mid {
+      display: flex;
+      gap: 24px;
+      color: var(--ink-2);
+    }
+    .tb-mid a { transition: color 0.2s; letter-spacing: 0.06em; text-transform: uppercase; }
+    .tb-mid a:hover { color: var(--ink); }
+    .tb-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .kbd-btn {
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      transition: all 0.2s;
+    }
+    .kbd-btn:hover { border-color: var(--line-hi); color: var(--ink); }
+    .tb-cta {
+      padding: 6px 12px;
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tb-cta:hover { background: var(--signal); color: #fff; }
+
+    /* HERO: Split Architectural Viewport */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .hero-left {
+      padding: clamp(36px, 6vw, 68px) clamp(20px, 3.4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--line);
+      gap: 32px;
+    }
+    @media (max-width: 920px) { .hero-left { border-right: 0; border-bottom: 1px solid var(--line); } }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .live-ind {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink-2);
+    }
+    .live-ind i {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    h1 {
+      font-family: var(--sans);
+      font-size: clamp(30px, 3.8vw, 48px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.028em;
+      text-wrap: balance;
+      color: var(--ink);
+      margin: 22px 0 18px;
+    }
+    h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.04em;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      padding-right: 2px;
+    }
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      max-width: 500px;
+      line-height: 1.72;
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--line-hi);
+      transition: all 0.2s var(--ease);
+    }
+    .btn-solid {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 500;
+    }
+    .btn-solid:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+    .btn-line:hover { border-color: var(--ink); background: var(--bg-2); }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      gap: 14px;
+      font-family: var(--mono);
+    }
+    .spec-strip span { display: block; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+    .spec-strip b { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink); margin-top: 4px; }
+
+    /* Hero Right: Interactive Multi-Shader WebGL Lab */
+    .hero-right {
+      position: relative;
+      background: #030304;
+      display: flex;
+      flex-direction: column;
+      min-height: 440px;
+    }
+    .gl-stage {
+      position: relative;
+      flex: 1;
+      min-height: 360px;
+      overflow: hidden;
+    }
+    #glCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+    .gl-telemetry {
+      position: absolute;
+      top: 14px; left: 14px; right: 14px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: rgba(240, 240, 236, 0.72);
+      letter-spacing: 0.08em;
+    }
+    .gl-controls {
+      border-top: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10.5px;
+    }
+    .shader-tabs { display: flex; gap: 4px; }
+    .sh-btn {
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      transition: all 0.15s;
+    }
+    .sh-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 500;
+    }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+    .slider-wrap input[type="range"] {
+      width: 80px;
+      accent-color: var(--signal);
+      cursor: pointer;
+    }
+
+    /* Section Architecture */
+    .sec {
+      border-bottom: 1px solid var(--line);
+      padding: clamp(44px, 6vw, 72px) clamp(20px, 3.4vw, 44px);
+    }
+    .sec-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-id {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--signal);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-right: 12px;
+    }
+    .sec-title {
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      display: inline;
+    }
+    .sec-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Filter Bar */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+    .f-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.15s;
+    }
+    .f-btn:hover { border-color: var(--line-hi); color: var(--ink); }
+    .f-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 500; }
+
+    /* 6-Project Architectural Matrix */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 820px) { .work-grid { grid-template-columns: 1fr; } }
+
+    .work {
+      background: var(--bg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+    .work:hover { background: var(--bg-2); }
+
+    .work-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .work-head .tag-hi { color: var(--signal); }
+
+    .work-view {
+      position: relative;
+      height: 255px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #040405;
+    }
+    .work-view iframe {
+      width: 200%;
+      height: 200%;
+      border: 0;
+      transform: scale(0.5);
+      transform-origin: 0 0;
+      pointer-events: none;
+      filter: saturate(0.95);
+      transition: transform 0.5s var(--ease), filter 0.3s;
+    }
+    .work:hover .work-view iframe {
+      transform: scale(0.518);
+      filter: saturate(1.05);
+    }
+    .work-launch {
+      position: absolute;
+      right: 12px; bottom: 12px;
+      padding: 6px 12px;
+      background: rgba(6, 6, 7, 0.86);
+      border: 1px solid var(--line-hi);
+      backdrop-filter: blur(8px);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .work:hover .work-launch {
+      background: var(--signal);
+      border-color: var(--signal);
+      color: #fff;
+    }
+
+    .work-info h3 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 5px;
+    }
+    .work-info p { font-size: 13px; color: var(--ink-2); }
+
+    .work-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .work-foot b { color: var(--ink); font-size: 12.5px; font-weight: 500; }
+
+    /* Engineering Architecture / Process (Hairline Table) */
+    .proc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 860px) { .proc-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .proc-grid { grid-template-columns: 1fr; } }
+    .proc-cell {
+      background: var(--bg);
+      padding: 22px 20px;
+    }
+    .proc-cell span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--signal);
+      margin-bottom: 12px;
+      letter-spacing: 0.12em;
+    }
+    .proc-cell h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .proc-cell p { font-size: 13px; color: var(--ink-2); }
+
+    /* Interactive Scope Estimator */
+    .est-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .est-grid { grid-template-columns: 1fr; } }
+
+    .opt-table {
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 1px;
+      background: var(--line);
+    }
+    .opt-row {
+      background: var(--bg);
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .opt-row:hover { background: var(--bg-2); }
+    .opt-row.active {
+      background: var(--bg-3);
+      box-shadow: inset 3px 0 0 var(--signal);
+    }
+    .opt-row strong { display: block; font-size: 14px; font-weight: 500; }
+    .opt-row small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .opt-val { font-family: var(--mono); font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+
+    .quote-panel {
+      border: 1px solid var(--line-hi);
+      background: var(--bg-2);
+      padding: 24px;
+      position: sticky;
+      top: 72px;
+    }
+    .quote-num {
+      font-family: var(--mono);
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin: 6px 0 4px;
+    }
+    .quote-note {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ok);
+      margin-bottom: 16px;
+    }
+    .quote-code {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      white-space: pre-wrap;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    /* FAQ */
+    .faq-table {
+      border-top: 1px solid var(--line);
+      max-width: 820px;
+    }
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+      font-size: 14.5px;
+    }
+    summary::after { content: "+"; font-family: var(--mono); color: var(--signal); font-size: 16px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 13.5px; color: var(--ink-2); }
+
+    /* Footer */
+    footer {
+      padding: 28px clamp(20px, 3.4vw, 44px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Fullscreen Live Viewport Inspector */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(4, 4, 5, 0.9);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      padding: clamp(10px, 2vw, 20px);
+    }
+    .modal.open { display: flex; }
+    .m-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: var(--bg-2);
+      border: 1px solid var(--line-hi);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .m-stage {
+      flex: 1;
+      background: #020203;
+      border: 1px solid var(--line-hi);
+      border-top: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .m-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+      transition: width 0.3s var(--ease);
+    }
+    .m-frame.mob {
+      width: 392px;
+      max-width: 100%;
+      height: 94%;
+      border: 1px solid var(--line-hi);
+    }
+
+    /* Command Palette (Ctrl+K) */
+    .cmd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 115;
+      background: rgba(3, 3, 4, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+    .cmd-overlay.open { display: grid; }
+    .cmd-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-2);
+      border: 1px solid var(--line-hi);
+      font-family: var(--mono);
+    }
+    .cmd-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .cmd-row {
+      padding: 12px 16px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+      border-bottom: 1px solid var(--line);
+    }
+    .cmd-row:last-child { border-bottom: 0; }
+    .cmd-row:hover { background: var(--bg-3); color: var(--signal); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 130;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <div id="scrollLine"></div>
+  <div class="grain"></div>
+
+  <div class="frame">
+    <!-- Top Engineering Bar -->
+    <header class="topbar">
+      <div class="tb-left">
+        <a class="mark" href="#top"><span class="mark-sq"></span> TRẦN GIA HUY</a>
+        <span class="hide-sm" style="color:var(--muted);" id="vnClock">VN --:--:--</span>
+      </div>
+      <nav class="tb-mid">
+        <a href="#works">Works</a>
+        <a href="#process">Process</a>
+        <a href="#estimate">Estimate</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="tb-right">
+        <button class="kbd-btn hide-sm" id="gridBtn" type="button" title="Bật/tắt lưới thiết kế (Phím G)">Grid [G]</button>
+        <button class="kbd-btn" id="cmdBtn" type="button">⌘K</button>
+        <a class="tb-cta" href="https://zalo.me/0394401247" target="_blank" rel="noreferrer">Zalo ↗</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-left">
+        <div>
+          <div class="meta-row">
+            <span class="live-ind"><i></i> AVAILABLE · 3 SLOTS THIS WEEK</span>
+            <span>VIETNAM / REMOTE</span>
+          </div>
+          <h1>
+            Dựng web <em>tương tác</em> &amp; giao diện tốc độ cao — chuẩn kỹ thuật.
+          </h1>
+          <p class="hero-desc">
+            Mình là Trần Gia Huy — Design Engineer &amp; sinh viên CNTT. Chuyên thiết kế và lập trình trọn gói Portfolio, Thiệp cưới online, Bio Link 3D, Menu QR, Landing Page và dựng Video ngắn (TikTok/Reels) sắc nét.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#works">Xem 6 dự án sống ↓</a>
+            <a class="btn btn-line" href="#estimate">Tính báo giá</a>
+            <a class="btn btn-line" href="https://github.com/huymurad12-design" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="spec-strip">
+          <div><span>Cam kết</span><b>Xem demo trước</b></div>
+          <div><span>Hạ tầng</span><b>Hosting 0đ trọn đời</b></div>
+          <div><span>Bàn giao</span><b>Full source · BH 7 ngày</b></div>
+        </div>
+      </div>
+
+      <!-- Interactive Multi-Shader WebGL Lab -->
+      <div class="hero-right">
+        <div class="gl-stage">
+          <canvas id="glCanvas"></canvas>
+          <div class="gl-telemetry">
+            <span id="shLabel">MODE // 01 LIQUID CHROME SDF</span>
+            <span id="fpsLabel">60 FPS · 16.6ms</span>
+          </div>
+        </div>
+        <div class="gl-controls">
+          <div class="shader-tabs" id="shaderTabs">
+            <button class="sh-btn active" data-mode="0" type="button">01 Chrome</button>
+            <button class="sh-btn" data-mode="1" type="button">02 Flow</button>
+            <button class="sh-btn" data-mode="2" type="button">03 Matrix</button>
+          </div>
+          <label class="slider-wrap">
+            <span>SPEED</span>
+            <input type="range" id="speedSlider" min="0.2" max="2.2" step="0.1" value="1.0" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · WORKS -->
+    <section class="sec" id="works">
+      <div class="sec-bar">
+        <div>
+          <span class="sec-id">01</span>
+          <h2 class="sec-title">Selected Works</h2>
+        </div>
+        <span class="sec-sub">BẤM VÀO DỰ ÁN ĐỂ MỞ VIEWPORT INSPECTOR (DESKTOP / MOBILE)</span>
+      </div>
+
+      <div class="filters" id="filterBar">
+        <button class="f-btn active" data-cat="all" type="button">All (6)</button>
+        <button class="f-btn" data-cat="wedding" type="button">Wedding</button>
+        <button class="f-btn" data-cat="booking" type="button">QR Booking</button>
+        <button class="f-btn" data-cat="bio" type="button">Creator Bio</button>
+        <button class="f-btn" data-cat="gift" type="button">Interactive Gift</button>
+        <button class="f-btn" data-cat="portfolio" type="button">Dev Portfolio</button>
+        <button class="f-btn" data-cat="landing" type="button">E-Commerce</button>
+      </div>
+
+      <div class="work-grid">
+        <article class="work" data-cat="wedding" data-demo="demos/wedding-invite.html" data-title="Minh Khôi & Khánh Linh — Wedding Editorial" data-base-idx="2" data-view="mobile">
+          <div class="work-head"><span class="tag-hi">01 / TRENDING</span><span>HTML · RSVP · VIETQR</span></div>
+          <div class="work-view">
+            <iframe src="demos/wedding-invite.html" title="Wedding Invite" loading="lazy"></iframe>
+            <span class="work-launch">Inspect Live ↗</span>
+          </div>
+          <div class="work-info">
+            <h3>Minh &amp; Linh — Thiệp Cưới Online Editorial</h3>
+            <p>Đếm ngược ngày cưới, tên khách mời cá nhân hóa theo URL, lịch trình + Google Maps, RSVP lưu lời chúc tức thì &amp; hộp mừng cưới VietQR.</p>
+          </div>
+          <div class="work-foot"><span>24–48H DELIVERY</span><b>249.000đ</b></div>
+        </article>
+
+        <article class="work" data-cat="booking" data-demo="demos/nail-booking.html" data-title="SORA STUDIO — QR Menu & Booking" data-base-idx="2" data-view="mobile">
+          <div class="work-head"><span>02 / LOCAL BUSINESS</span><span>MOBILE-FIRST · BOOKING</span></div>
+          <div class="work-view">
+            <iframe src="demos/nail-booking.html" title="Sora Nail Studio" loading="lazy"></iframe>
+            <span class="work-launch">Inspect Live ↗</span>
+          </div>
+          <div class="work-info">
+            <h3>SORA STUDIO — Menu QR &amp; Đặt Lịch Nail / Spa</h3>
+            <p>Bảng giá phân tab trực quan, khách tự chọn dịch vụ cộng tạm tính theo thời gian thực và giữ khung giờ trực tiếp trên điện thoại.</p>
+          </div>
+          <div class="work-foot"><span>24–48H DELIVERY</span><b>249.000đ</b></div>
+        </article>
+
+        <article class="work" data-cat="bio" data-demo="demos/creator-bio.html" data-title="LUNA — Creator Bio & 3D Holo Card" data-base-idx="0" data-view="mobile">
+          <div class="work-head"><span>03 / CREATOR</span><span>3D TILT · WEB AUDIO</span></div>
+          <div class="work-view">
+            <iframe src="demos/creator-bio.html" title="Luna Creator Bio" loading="lazy"></iframe>
+            <span class="work-launch">Inspect Live ↗</span>
+          </div>
+          <div class="work-info">
+            <h3>LUNA — Bio Link &amp; 3D Holographic Card</h3>
+            <p>Thẻ hồ sơ 3D phản sáng theo con trỏ, trình phát nhạc Lo-Fi tổng hợp bằng Web Audio API và lưới Bento link tối ưu cho TikTok/Threads.</p>
+          </div>
+          <div class="work-foot"><span>12–24H DELIVERY</span><b>99.000đ</b></div>
+        </article>
+
+        <article class="work" data-cat="gift" data-demo="demos/gift-experience.html" data-title="AURORA — Interactive Birthday Gift" data-base-idx="0" data-view="mobile">
+          <div class="work-head"><span>04 / INTERACTIVE</span><span>CANVAS 2D · POLAROID</span></div>
+          <div class="work-view">
+            <iframe src="demos/gift-experience.html" title="Aurora Gift Web" loading="lazy"></iframe>
+            <span class="work-launch">Inspect Live ↗</span>
+          </div>
+          <div class="work-info">
+            <h3>AURORA — Web Quà Tặng &amp; Thiệp Sinh Nhật</h3>
+            <p>Niêm phong sáp đỏ, bấm mở bắn pháo giấy vật lý Canvas 2D, hiệu ứng gõ thư tay và bộ ảnh Polaroid phim 35mm tương tác lật từng tấm.</p>
+          </div>
+          <div class="work-foot"><span>12–24H DELIVERY</span><b>99.000đ</b></div>
+        </article>
+
+        <article class="work" data-cat="portfolio" data-demo="demos/dev-portfolio.html" data-title="KAIRO — Software Engineer Portfolio" data-base-idx="1" data-view="desktop">
+          <div class="work-head"><span>05 / ENGINEERING</span><span>⌘K PALETTE · HEATMAP</span></div>
+          <div class="work-view">
+            <iframe src="demos/dev-portfolio.html" title="Kairo Dev Portfolio" loading="lazy"></iframe>
+            <span class="work-launch">Inspect Live ↗</span>
+          </div>
+          <div class="work-info">
+            <h3>KAIRO — Portfolio Kỹ Sư Phần Mềm</h3>
+            <p>Phong cách Vercel/Linear với biểu đồ GitHub Heatmap, Command Palette ⌘K, bộ lọc dự án tức thì và chuyển đổi Dark/Light Mode.</p>
+          </div>
+          <div class="work-foot"><span>24–48H DELIVERY</span><b>199.000đ</b></div>
+        </article>
+
+        <article class="work" data-cat="landing" data-demo="demos/coffee-landing.html" data-title="KŌHĪ — Specialty Coffee Roastery" data-base-idx="3" data-view="desktop">
+          <div class="work-head"><span>06 / STOREFRONT</span><span>EDITORIAL · LIVE CART</span></div>
+          <div class="work-view">
+            <iframe src="demos/coffee-landing.html" title="Kohi Roastery" loading="lazy"></iframe>
+            <span class="work-launch">Inspect Live ↗</span>
+          </div>
+          <div class="work-info">
+            <h3>KŌHĪ — Landing Page Thương Hiệu &amp; Giỏ Hàng</h3>
+            <p>Thẩm mỹ Kinfolk/Nhật Bản kết hợp giỏ hàng trượt bên phải tự cộng tiền, tối ưu tốc độ tải và tỷ lệ chốt đơn trên mobile.</p>
+          </div>
+          <div class="work-foot"><span>48H DELIVERY</span><b>349.000đ</b></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 · PROCESS -->
+    <section class="sec" id="process">
+      <div class="sec-bar">
+        <div>
+          <span class="sec-id">02</span>
+          <h2 class="sec-title">Workflow</h2>
+        </div>
+        <span class="sec-sub">ZERO RISK · KHÔNG CỌC TRƯỚC CHO GÓI DƯỚI 200K</span>
+      </div>
+      <div class="proc-grid">
+        <div class="proc-cell"><span>01 / BRIEF</span><h3>Nhắn yêu cầu qua Zalo</h3><p>Gửi nội dung, màu sắc hoặc link mẫu bạn thích. Chốt cấu trúc &amp; báo giá trong 5 phút.</p></div>
+        <div class="proc-cell"><span>02 / BUILD</span><h3>Nhận link Demo sống</h3><p>Dựng bản chạy thật trong 12–24h để bạn tự bấm kiểm tra trực tiếp trên điện thoại &amp; PC.</p></div>
+        <div class="proc-cell"><span>03 / REFINE</span><h3>Chỉnh sửa chi tiết</h3><p>Hỗ trợ chỉnh sửa miễn phí 3 lượt về chữ, ảnh, bố cục cho tới khi bạn hài lòng.</p></div>
+        <div class="proc-cell"><span>04 / SHIP</span><h3>Bàn giao &amp; Bảo hành</h3><p>Chuyển khoản ngân hàng VN, nhận full source code sạch + hosting miễn phí trọn đời.</p></div>
+      </div>
+    </section>
+
+    <!-- 03 · SCOPE & ESTIMATE -->
+    <section class="sec" id="estimate">
+      <div class="sec-bar">
+        <div>
+          <span class="sec-id">03</span>
+          <h2 class="sec-title">Scope Estimator</h2>
+        </div>
+        <span class="sec-sub">CHỌN GÓI → TỰ TÍNH GIÁ → COPY TIN NHẮN GỬI ZALO</span>
+      </div>
+      <div class="est-grid">
+        <div>
+          <div style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-bottom:10px;letter-spacing:0.1em;">BASE PACKAGE</div>
+          <div class="opt-table" id="baseOpts" style="margin-bottom:22px;">
+            <div class="opt-row active" data-name="Bio Link / Web Quà Tặng" data-price="99000">
+              <div><strong>Bio Link 3D / Web Quà Tặng</strong><small>Thiết kế riêng, hiệu ứng mượt, gửi 1 link mở ngay trên điện thoại</small></div>
+              <span class="opt-val">99.000đ</span>
+            </div>
+            <div class="opt-row" data-name="Portfolio / CV Web Cá Nhân" data-price="199000">
+              <div><strong>Portfolio / CV Web Cá Nhân</strong><small>Trưng bày dự án, tải CV PDF, Dark/Light Mode, full source code</small></div>
+              <span class="opt-val">199.000đ</span>
+            </div>
+            <div class="opt-row" data-name="Thiệp Cưới Online / Menu QR Đặt Lịch" data-price="249000">
+              <div><strong>Thiệp Cưới Online / Menu QR Đặt Lịch</strong><small>Đếm ngược, RSVP lưu lời chúc, VietQR hoặc bảng giá đặt lịch tiệm</small></div>
+              <span class="opt-val">249.000đ</span>
+            </div>
+            <div class="opt-row" data-name="Landing Page / Fix Bug Web" data-price="349000">
+              <div><strong>Landing Page Bán Hàng / Fix Bug</strong><small>Giỏ hàng, form chốt đơn, tối ưu Core Web Vitals &amp; bảo hành 7 ngày</small></div>
+              <span class="opt-val">349.000đ</span>
+            </div>
+            <div class="opt-row" data-name="Edit Video Ngắn (TikTok / Reels)" data-price="79000">
+              <div><strong>Edit Video Ngắn (TikTok / Reels / Shorts)</strong><small>Cắt ghép mượt, sub động chuẩn xu hướng, chỉnh màu &amp; nhạc (dưới 60s)</small></div>
+              <span class="opt-val">79.000đ</span>
+            </div>
+          </div>
+
+          <div style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-bottom:10px;letter-spacing:0.1em;">OPTIONAL MODULES</div>
+          <div class="opt-table" id="addonOpts">
+            <div class="opt-row" data-addon="WebGL / GLSL Shader 3D" data-price="100000">
+              <div><strong>Tích hợp WebGL / GLSL Shader 3D</strong><small>Hiệu ứng đồ họa tương tác thời gian thực chuẩn 60fps</small></div>
+              <span class="opt-val">+100.000đ</span>
+            </div>
+            <div class="opt-row" data-addon="Kèm 1 Video Reels quảng bá web" data-price="69000">
+              <div><strong>Kèm 1 Video Reels / TikTok giới thiệu web</strong><small>Quay demo mượt + ghép nhạc &amp; chữ để bạn đăng khoe ngay</small></div>
+              <span class="opt-val">+69.000đ</span>
+            </div>
+            <div class="opt-row" data-addon="Giao gấp 12 giờ" data-price="50000">
+              <div><strong>Ưu tiên giao gấp trong 12 giờ</strong><small>Dành cho đơn cần kịp sự kiện, sinh nhật hoặc deadline nộp CV</small></div>
+              <span class="opt-val">+50.000đ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-panel">
+          <div style="font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:0.12em;">ESTIMATED TOTAL</div>
+          <div class="quote-num" id="sumTotal">99.000đ</div>
+          <div class="quote-note" id="quoteNote">✓ Không cần cọc trước — Xem demo ưng mới trả</div>
+          <div class="quote-code" id="sumMsg"></div>
+          <div style="display:grid;gap:8px;">
+            <button class="btn btn-solid" id="copyOrderBtn" type="button" style="justify-content:center;">Copy tin nhắn đặt hàng</button>
+            <a class="btn btn-line" href="https://zalo.me/0394401247" target="_blank" rel="noreferrer" style="justify-content:center;">Mở Zalo: 0394 401 247 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · FAQ -->
+    <section class="sec" id="faq" style="border-bottom:0;">
+      <div class="sec-bar">
+        <div>
+          <span class="sec-id">04</span>
+          <h2 class="sec-title">Technical FAQ</h2>
+        </div>
+        <span class="sec-sub">MINH BẠCH TRƯỚC KHI BẮT ĐẦU</span>
+      </div>
+      <div class="faq-table">
+        <details open>
+          <summary>Có phải chuyển khoản cọc trước không?</summary>
+          <p>Không cần cọc trước cho các gói dưới 200k. Mình dựng bản chạy thật trên link online gửi bạn test trước, ưng ý mới chuyển khoản.</p>
+        </details>
+        <details>
+          <summary>Web chạy có tốn phí hosting hay duy trì hàng tháng không?</summary>
+          <p>Không. Toàn bộ mã nguồn được tối ưu tĩnh (static) và triển khai lên GitHub Pages hoặc Vercel miễn phí trọn đời, tốc độ tải dưới 1 giây.</p>
+        </details>
+        <details>
+          <summary>Mình có được nhận lại source code đầy đủ không?</summary>
+          <p>Có. Bàn giao 100% mã nguồn sạch dễ chỉnh sửa, kèm 3 lần chỉnh sửa miễn phí và hỗ trợ kỹ thuật 7 ngày sau khi hoàn tất.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>TRẦN GIA HUY — DESIGN ENGINEER</span>
+      <span>PRESS [⌘K] COMMAND PALETTE · [G] GRID</span>
+      <span>ZALO 0394 401 247 · HUYMURAD12@GMAIL.COM</span>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Viewport Inspector -->
+  <div class="modal" id="previewModal" role="dialog" aria-modal="true">
+    <div class="m-bar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="color:var(--ok);">● LIVE</span>
+        <span id="pmTitle">Inspector</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="sh-btn active" id="pmDesk" type="button">Desktop</button>
+        <button class="sh-btn" id="pmMob" type="button">Mobile 390px</button>
+        <a class="sh-btn" id="pmNewTab" href="#" target="_blank" rel="noreferrer">New Tab ↗</a>
+        <button class="sh-btn" id="pmOrder" type="button" style="background:var(--signal);border-color:var(--signal);color:#fff;">Chọn gói này →</button>
+        <button class="sh-btn" id="pmClose" type="button">ESC ✕</button>
+      </div>
+    </div>
+    <div class="m-stage">
+      <iframe class="m-frame" id="pmFrame" src="about:blank" title="Live Inspector"></iframe>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="cmd-overlay" id="cmdModal">
+    <div class="cmd-box">
+      <div class="cmd-head"><span>COMMAND PALETTE</span><span>ESC TO CLOSE</span></div>
+      <div class="cmd-row" data-go="#works"><span>01 · Xem 6 dự án sống</span><span>#works</span></div>
+      <div class="cmd-row" data-go="#estimate"><span>02 · Mở bảng tính báo giá</span><span>#estimate</span></div>
+      <div class="cmd-row" id="cmdCopyZalo"><span>03 · Copy số Zalo (0394 401 247)</span><span>COPY</span></div>
+      <div class="cmd-row" id="cmdGrid"><span>04 · Bật / Tắt lưới kiến trúc</span><span>KEY G</span></div>
+      <div class="cmd-row" id="cmdGit"><span>05 · Mở GitHub (huymurad12-design)</span><span>↗</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Scroll progress line */
+      const scrollLine = document.getElementById('scrollLine');
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - innerHeight;
+        scrollLine.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+      }, { passive: true });
+
+      /* VN Clock */
+      const vnClock = document.getElementById('vnClock');
+      const tickClock = () => vnClock.textContent = 'VN ' + new Date().toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false });
+      tickClock(); setInterval(tickClock, 1000);
+
+      /* Toast */
+      const toast = document.getElementById('toast');
+      let tTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(tTimer);
+        tTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      /* Architectural Grid Toggle (G key) */
+      function toggleGrid() {
+        document.body.classList.toggle('show-grid');
+        showToast(document.body.classList.contains('show-grid') ? 'Grid Overlay: ON' : 'Grid Overlay: OFF');
+      }
+      document.getElementById('gridBtn').onclick = toggleGrid;
+
+      /* Command Palette (Ctrl+K / Cmd+K) */
+      const cmdModal = document.getElementById('cmdModal');
+      document.getElementById('cmdBtn').onclick = () => cmdModal.classList.add('open');
+      cmdModal.onclick = e => { if (e.target === cmdModal) cmdModal.classList.remove('open'); };
+      document.querySelectorAll('.cmd-row[data-go]').forEach(r => {
+        r.onclick = () => { cmdModal.classList.remove('open'); document.querySelector(r.dataset.go).scrollIntoView({ behavior: 'smooth' }); };
+      });
+      document.getElementById('cmdCopyZalo').onclick = () => {
+        navigator.clipboard.writeText('0394401247').catch(() => {});
+        cmdModal.classList.remove('open');
+        showToast('Đã copy Zalo: 0394 401 247');
+      };
+      document.getElementById('cmdGrid').onclick = () => { cmdModal.classList.remove('open'); toggleGrid(); };
+      document.getElementById('cmdGit').onclick = () => { cmdModal.classList.remove('open'); window.open('https://github.com/huymurad12-design', '_blank'); };
+
+      window.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdModal.classList.toggle('open'); }
+        if (e.key.toLowerCase() === 'g' && !e.ctrlKey && !e.metaKey && document.activeElement.tagName !== 'INPUT') toggleGrid();
+        if (e.key === 'Escape') { cmdModal.classList.remove('open'); closePreview(); }
+      });
+
+      /* Project Filter */
+      const works = [...document.querySelectorAll('.work')];
+      document.querySelectorAll('#filterBar .f-btn').forEach(b => {
+        b.onclick = () => {
+          document.querySelectorAll('#filterBar .f-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          const c = b.dataset.cat;
+          works.forEach(w => w.style.display = (c === 'all' || w.dataset.cat === c) ? 'flex' : 'none');
+        };
+      });
+
+      /* Fullscreen Live Inspector */
+      const pm = document.getElementById('previewModal');
+      const pmFrame = document.getElementById('pmFrame');
+      const pmTitle = document.getElementById('pmTitle');
+      const pmNewTab = document.getElementById('pmNewTab');
+      const pmDesk = document.getElementById('pmDesk');
+      const pmMob = document.getElementById('pmMob');
+      let curIdx = 0;
+
+      function setView(mode) {
+        const m = mode === 'mobile';
+        pmFrame.classList.toggle('mob', m);
+        pmDesk.classList.toggle('active', !m);
+        pmMob.classList.toggle('active', m);
+      }
+      pmDesk.onclick = () => setView('desktop');
+      pmMob.onclick = () => setView('mobile');
+
+      works.forEach(w => {
+        w.onclick = () => {
+          pmTitle.textContent = w.dataset.title;
+          pmFrame.src = w.dataset.demo;
+          pmNewTab.href = w.dataset.demo;
+          curIdx = parseInt(w.dataset.baseIdx || '0', 10);
+          setView(w.dataset.view || 'desktop');
+          pm.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        };
+      });
+      function closePreview() {
+        pm.classList.remove('open');
+        pmFrame.src = 'about:blank';
+        document.body.style.overflow = '';
+      }
+      document.getElementById('pmClose').onclick = closePreview;
+
+      /* Scope Estimator */
+      const baseOpts = [...document.querySelectorAll('#baseOpts .opt-row')];
+      const addonOpts = [...document.querySelectorAll('#addonOpts .opt-row')];
+      const sumTotal = document.getElementById('sumTotal');
+      const sumMsg = document.getElementById('sumMsg');
+      const quoteNote = document.getElementById('quoteNote');
+      let selBase = baseOpts[0];
+
+      function updateQuote() {
+        let tot = parseInt(selBase.dataset.price, 10);
+        const ads = [];
+        addonOpts.forEach(a => { if (a.classList.contains('active')) { tot += parseInt(a.dataset.price, 10); ads.push(a.dataset.addon); } });
+        const fmt = tot.toLocaleString('vi-VN') + 'đ';
+        sumTotal.textContent = fmt;
+        if (tot <= 200000) {
+          quoteNote.textContent = '✓ Không cần cọc trước — Xem demo ưng mới trả';
+          quoteNote.style.color = 'var(--ok)';
+        } else {
+          const dep = Math.round(tot * 0.3 / 1000) * 1000;
+          quoteNote.textContent = `● Cọc 30% (${dep.toLocaleString('vi-VN')}đ) sau khi xem bản demo đầu`;
+          quoteNote.style.color = '#f59e0b';
+        }
+        sumMsg.textContent = `Chào Huy, mình muốn đặt gói: ${selBase.dataset.name}${ads.length ? '\n+ Nâng cấp: ' + ads.join(', ') : ''}\nDự kiến: ${fmt}`;
+      }
+      baseOpts.forEach(o => o.onclick = () => { baseOpts.forEach(x => x.classList.remove('active')); o.classList.add('active'); selBase = o; updateQuote(); });
+      addonOpts.forEach(o => o.onclick = () => { o.classList.toggle('active'); updateQuote(); });
+      updateQuote();
+
+      document.getElementById('pmOrder').onclick = () => {
+        closePreview();
+        if (baseOpts[curIdx]) baseOpts[curIdx].click();
+        document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' });
+      };
+      document.getElementById('copyOrderBtn').onclick = () => {
+        navigator.clipboard.writeText(sumMsg.textContent).catch(() => {});
+        showToast('Đã copy tin nhắn — dán vào Zalo 0394 401 247');
+      };
+
+      /* ==================================================================
+         INTERACTIVE 3-MODE GLSL SHADER ENGINE + REAL FPS TELEMETRY
+         ================================================================== */
+      const canvas = document.getElementById('glCanvas');
+      const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+      if (!gl) return;
+
+      const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+      const fs = `
+        precision highp float;
+        uniform vec2 uRes;
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uMode;
+
+        float smin(float a, float b, float k){
+          float h = clamp(0.5 + 0.5*(b-a)/k, 0.0, 1.0);
+          return mix(b, a, h) - k*h*(1.0-h);
+        }
+        float map(vec3 p){
+          float t = uTime * 0.7;
+          float s1 = length(p - vec3(sin(t)*0.55, cos(t*0.85)*0.35, 0.0)) - 0.58;
+          float s2 = length(p - vec3(-cos(t*0.9)*0.55, sin(t*1.1)*0.4, sin(t*0.7)*0.3)) - 0.48;
+          float s3 = length(p - vec3(uMouse.x*0.75, uMouse.y*0.55, 0.22)) - 0.40;
+          float d = smin(smin(s1, s2, 0.52), s3, 0.5);
+          return d + 0.04*sin(p.x*5.5+t)*sin(p.y*5.5-t)*sin(p.z*5.5);
+        }
+        vec3 norm(vec3 p){
+          vec2 e = vec2(0.002, 0.0);
+          return normalize(vec3(map(p+e.xyy)-map(p-e.xyy), map(p+e.yxy)-map(p-e.yxy), map(p+e.yyx)-map(p-e.yyx)));
+        }
+
+        void main(){
+          vec2 uv = (gl_FragCoord.xy - 0.5*uRes) / min(uRes.x, uRes.y);
+
+          // MODE 0: Raymarched Liquid Chrome SDF
+          if (uMode < 0.5) {
+            vec3 ro = vec3(0.0, 0.0, 2.75), rd = normalize(vec3(uv, -1.35));
+            float t = 0.0; bool hit = false;
+            for (int i = 0; i < 60; i++) {
+              float d = map(ro + rd*t);
+              if (d < 0.0025) { hit = true; break; }
+              if (t > 6.0) break;
+              t += d * 0.85;
+            }
+            vec3 col = vec3(0.018, 0.019, 0.022);
+            if (hit) {
+              vec3 p = ro + rd*t, n = norm(p), r = reflect(rd, n);
+              float fr = pow(1.0 - max(dot(n, -rd), 0.0), 3.4);
+              vec3 env = mix(vec3(0.05, 0.06, 0.08), vec3(0.92, 0.94, 0.96), smoothstep(-0.25, 0.65, r.y));
+              float sp = pow(max(dot(r, normalize(vec3(0.8, 0.7, 0.5))), 0.0), 32.0);
+              col = env*0.72 + vec3(1.0)*sp*1.15 + vec3(1.0, 0.23, 0.12)*fr*0.95;
+            }
+            gl_FragColor = vec4(col, 1.0);
+            return;
+          }
+
+          // MODE 1: Interference Flow Field
+          if (uMode < 1.5) {
+            vec2 p = uv * 2.4 - uMouse * 0.5;
+            float t = uTime * 0.55;
+            for (int i = 1; i < 6; i++) {
+              float fi = float(i);
+              p.x += 0.35/fi * sin(fi*p.y + t + 0.3*fi);
+              p.y += 0.35/fi * cos(fi*p.x + t*0.8 + 0.5*fi);
+            }
+            float w = 0.5 + 0.5*sin(p.x*3.0 + p.y*2.0);
+            float ridge = smoothstep(0.82, 0.98, w);
+            vec3 col = mix(vec3(0.02, 0.022, 0.028), vec3(0.18, 0.20, 0.24), w*0.7) + vec3(1.0, 0.23, 0.12)*ridge*0.85;
+            gl_FragColor = vec4(col, 1.0);
+            return;
+          }
+
+          // MODE 2: Perspective Wireframe Terrain Matrix
+          vec2 g = uv;
+          float horizon = 0.15 + uMouse.y * 0.12;
+          if (g.y > horizon) {
+            float glow = exp(-abs(g.y - horizon) * 9.0);
+            gl_FragColor = vec4(vec3(0.02,0.02,0.025) + vec3(1.0,0.23,0.12)*glow*0.28, 1.0);
+            return;
+          }
+          float depth = 0.45 / max(horizon - g.y, 0.015);
+          vec2 gp = vec2(g.x * depth + uMouse.x * 1.4, depth + uTime * 1.6);
+          float wave = 0.22 * sin(gp.x * 1.3 + uTime) * cos(gp.y * 0.7);
+          vec2 grid = abs(fract(gp + vec2(0.0, wave)) - 0.5);
+          float line = 1.0 - smoothstep(0.0, 0.055, min(grid.x, grid.y));
+          float fog = exp(-depth * 0.16);
+          vec3 col = vec3(0.02, 0.02, 0.025) + mix(vec3(0.75, 0.78, 0.82), vec3(1.0, 0.23, 0.12), smoothstep(0.0, 1.0, sin(gp.y*0.4)*0.5+0.5)) * line * fog;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const uRes = gl.getUniformLocation(prog, 'uRes');
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uMouse = gl.getUniformLocation(prog, 'uMouse');
+      const uMode = gl.getUniformLocation(prog, 'uMode');
+
+      let mode = 0, speed = 1.0, simTime = 0, lastNow = performance.now();
+      let mx = 0, my = 0, cmx = 0, cmy = 0;
+      const shLabel = document.getElementById('shLabel');
+      const fpsLabel = document.getElementById('fpsLabel');
+      const modeNames = ['MODE // 01 LIQUID CHROME SDF', 'MODE // 02 INTERFERENCE FLOW', 'MODE // 03 PERSPECTIVE MATRIX'];
+
+      document.querySelectorAll('#shaderTabs .sh-btn').forEach(b => {
+        b.onclick = () => {
+          document.querySelectorAll('#shaderTabs .sh-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          mode = parseInt(b.dataset.mode, 10);
+          shLabel.textContent = modeNames[mode];
+        };
+      });
+      document.getElementById('speedSlider').oninput = e => { speed = parseFloat(e.target.value); };
+
+      canvas.addEventListener('mousemove', e => {
+        const r = canvas.getBoundingClientRect();
+        mx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        my = -(((e.clientY - r.top) / r.height) * 2 - 1);
+      });
+      canvas.addEventListener('mouseleave', () => { mx = 0; my = 0; });
+
+      function resize() {
+        const dpr = Math.min(devicePixelRatio || 1, 1.75);
+        canvas.width = Math.floor(canvas.clientWidth * dpr);
+        canvas.height = Math.floor(canvas.clientHeight * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      resize(); window.addEventListener('resize', resize);
+
+      let frames = 0, fpsClock = performance.now();
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min(0.05, (now - lastNow) * 0.001);
+        lastNow = now;
+        simTime += dt * speed;
+        cmx += (mx - cmx) * 0.08;
+        cmy += (my - cmy) * 0.08;
+
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, simTime);
+        gl.uniform2f(uMouse, cmx, cmy);
+        gl.uniform1f(uMode, mode);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        frames++;
+        if (now - fpsClock >= 500) {
+          const fps = Math.round(frames * 1000 / (now - fpsClock));
+          fpsLabel.textContent = `${fps} FPS · ${(1000 / Math.max(fps, 1)).toFixed(1)}ms`;
+          frames = 0; fpsClock = now;
+        }
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
